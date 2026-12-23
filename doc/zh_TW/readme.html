@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Qualis — 使用手冊</title>
+    <style>
+:root { --primary: #0056b3; --text: #222; --bg: #fafafa; --code-bg: #f0f0f0; }
+* { box-sizing: border-box; }
+body { font-family: sans-serif; line-height: 1.8; max-width: 860px; margin: 0 auto; padding: 20px; background: var(--bg); color: var(--text); }
+h1 { color: var(--primary); border-bottom: 3px solid var(--primary); padding-bottom: 8px; }
+h2 { color: var(--primary); margin-top: 34px; }
+h3 { color: #333; }
+a { color: var(--primary); }
+a:focus, a:hover { text-decoration: none; outline: 2px solid var(--primary); }
+code, kbd { background: var(--code-bg); padding: 2px 6px; border-radius: 4px; font-family: monospace; }
+kbd { border: 1px solid #ccc; box-shadow: 0 1px 0 #ccc; }
+pre { background: var(--code-bg); padding: 12px; border-radius: 4px; overflow-x: auto; }
+pre code { padding: 0; }
+ul, ol { margin: 10px 0; padding-left: 22px; }
+li { margin: 6px 0; }
+.note { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px; margin: 15px 0; border-radius: 4px; }
+.warning { background: #f8d7da; border-left: 4px solid #dc3545; padding: 12px; margin: 15px 0; border-radius: 4px; }
+.tip { background: #d1e7dd; border-left: 4px solid #198754; padding: 12px; margin: 15px 0; border-radius: 4px; }
+table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+th, td { border: 1px solid #ddd; padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: var(--primary); color: #fff; }
+tr:nth-child(even) { background: #f4f4f4; }
+.skip-link { position: absolute; top: -40px; left: 0; background: var(--primary); color: #fff; padding: 8px; text-decoration: none; }
+.skip-link:focus { top: 0; }
+nav ul { list-style: none; padding: 0; }
+nav li { margin: 4px 0; }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">跳至主要內容</a>
+
+    <header role="banner">
+        <h1>Academic Qualis — 使用手冊</h1>
+    </header>
+
+    <nav role="navigation" aria-label="目錄">
+        <h2>目錄</h2>
+        <ul>
+            <li><a href="#1-說明">1. 說明</a></li>
+            <li><a href="#2-系統需求">2. 系統需求</a></li>
+            <li><a href="#3-安裝">3. 安裝</a></li>
+            <li><a href="#4-指令與鍵盤快速鍵">4. 指令與鍵盤快速鍵</a></li>
+            <li><a href="#5-issn-的讀取方式">5. ISSN 的讀取方式</a></li>
+            <li><a href="#6-操作步驟">6. 操作步驟</a></li>
+            <li><a href="#7-給全盲與低視能使用者的提示">7. 給全盲與低視能使用者的提示</a></li>
+            <li><a href="#8-設定">8. 設定</a></li>
+            <li><a href="#9-疑難排解">9. 疑難排解</a></li>
+            <li><a href="#10-版本紀錄">10. 版本紀錄</a></li>
+            <li><a href="#11-隱私權">11. 隱私權</a></li>
+            <li><a href="#12-授權條款">12. 授權條款</a></li>
+            <li><a href="#13-致謝">13. 致謝</a></li>
+        </ul>
+    </nav>
+
+    <main id="main-content" role="main">
+
+<p><strong>版本 1.0.0</strong> · 作者：<strong>Melhym Quemel</strong> — <a href="mailto:mpquemel@gmail.com">mpquemel@gmail.com</a> · <a href="https://github.com/mpquemel/academicqualis">專案頁面</a></p>
+<h2 id="1-說明">1. 說明</h2>
+<p><strong>Academic Qualis</strong> (<code>academicqualis</code>) 是一款 NVDA 附加元件，只需按下一個快速鍵，即可根據複製到剪貼簿的 <strong>ISSN</strong>，查詢學術期刊的 <strong>Qualis CAPES</strong> 分級。</p>
+<p>透過單一快速鍵，您可以：</p>
+<ul>
+<li>聆聽期刊最新的分級與評鑑期間（例如 <code>Qualis A4 (2021-2024), Arquivos Brasileiros de Oftalmologia</code>）。</li>
+<li>開啟包含資料庫中所有評鑑期間及該期刊所有評鑑領域的歷年紀錄報告。</li>
+<li>完全 <strong>離線</strong> 運作：資料庫內建於附加元件中，不會進行任何網路連線，也不會將資料傳送到任何地方。</li>
+</ul>
+<p>本附加元件專為在閱讀文章、撰寫論文或比較投稿目標期刊時，需要查詢 Qualis 分級的研究人員、學生、編輯與審稿人所設計。</p>
+<h2 id="2-系統需求">2. 系統需求</h2>
+<ul>
+<li><strong>NVDA 2026.1 或更新版本</strong>（Python 3.13，64-bit）。</li>
+<li><strong>Windows 10 或更新版本</strong>。</li>
+<li><strong>無需網際網路連線</strong> — 資料庫為本機唯讀格式。</li>
+</ul>
+<h2 id="3-安裝">3. 安裝</h2>
+<ol>
+<li>下載 <code>academicqualis-1.0.0.nvda-addon</code> 套件。</li>
+<li>直接開啟該檔案，或前往 <strong>NVDA 功能表 → 工具 → 附加元件商店 → 從外部來源安裝</strong> 並選取已下載的檔案。</li>
+<li>確認安裝提示，並在系統要求時重新啟動 NVDA。</li>
+<li>按下 <strong>NVDA+Shift+Q</strong> 即可查詢 ISSN。</li>
+</ol>
+<p>若日後要移除：<strong>NVDA 功能表 → 工具 → 附加元件商店 → 已安裝的附加元件 → Academic Qualis → 移除</strong>。</p>
+<h2 id="4-指令與鍵盤快速鍵">4. 指令與鍵盤快速鍵</h2>
+<table>
+<thead>
+<tr>
+<th>快速鍵</th>
+<th>分類</th>
+<th>動作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>NVDA+Shift+Q</strong></td>
+<td>Academic Qualis</td>
+<td>查詢剪貼簿中的 ISSN。<strong>按一下：</strong> 朗讀最新的分級與期間。<strong>連按兩下：</strong> 開啟 Qualis Capes 歷年紀錄報告。<strong>連按三下或更多次：</strong> 予以忽略（不會開啟額外視窗）。</td>
+</tr>
+</tbody>
+</table>
+<p>您隨時可以在 <strong>NVDA 功能表 → 偏好設定 → 輸入手勢 → Academic Qualis</strong> 中自訂此手勢。</p>
+<blockquote>
+<p><strong>提示。</strong> 此腳本標記為「依需求朗讀」：在 NVDA 的 <em>依需求</em>（按要求朗讀）語音模式下，按下 <strong>NVDA+Shift+Q</strong> 仍會朗讀結果，因為該指令是由使用者明確發出的要求。</p>
+</blockquote>
+<h2 id="5-issn-的讀取方式">5. ISSN 的讀取方式</h2>
+<ol>
+<li>複製包含 ISSN 的文字 — 不必只選取 ISSN 本身。例如，您可以選取整句 <code>刊登於 Revista X，ISSN 0004-2749，第 13 卷</code> 並按下 <strong>Ctrl+C</strong>。</li>
+<li>按下 <strong>NVDA+Shift+Q</strong>。</li>
+<li>附加元件會從文字中擷取第一個 <strong>有效</strong> 的 ISSN：支援 <code>1234-5678</code>（含連字號）與 <code>12345678</code>（不含連字號）兩種格式，且檢查碼 <code>X</code> 不區分大小寫。</li>
+<li>ISSN 會透過其 <strong>檢查碼</strong>（ISO 3297）進行驗證。非真實 ISSN 的數字 — 例如郵遞區號（CEP）、<code>20260708</code> 這類日期或電話號碼 — 都會被略過，並繼續往後搜尋文字內容。</li>
+<li>唯有通過驗證後，才會在內建資料庫中查詢該期刊。</li>
+</ol>
+<blockquote>
+<p><strong>注意。</strong> 若複製的文字中出現多個 ISSN，系統會使用第一個有效的 ISSN。若要查詢其他 ISSN，請僅複製該 ISSN 或調整選取範圍。</p>
+</blockquote>
+<h2 id="6-操作步驟">6. 操作步驟</h2>
+<h3 id="61-按一下-快速查詢分級">6.1 按一下 — 快速查詢分級</h3>
+<ol>
+<li>複製一個 ISSN，例如 <code>0004-2749</code>。</li>
+<li>按一下 <strong>NVDA+Shift+Q</strong>。</li>
+<li>NVDA 會朗讀：<code>Qualis A4 (2021-2024), Arquivos Brasileiros de Oftalmologia (Impresso)</code>。</li>
+</ol>
+<p>語音朗讀一律會包含評鑑期間，以免將最後一次評鑑早於現行四年週期的期刊誤認為最新評鑑結果。</p>
+<h3 id="62-連按兩下-完整歷年紀錄報告">6.2 連按兩下 — 完整歷年紀錄報告</h3>
+<ol>
+<li>在剪貼簿仍保留相同 ISSN 的情況下，再次（快速）按下 <strong>NVDA+Shift+Q</strong>。</li>
+<li>NVDA 會在 HTML 瀏覽模式中開啟 <strong>Qualis Capes 歷年紀錄</strong> 報告，內容包含：</li>
+</ol>
+<ul>
+<li><strong>期刊名稱</strong>；</li>
+<li><strong>ISSN</strong>；</li>
+<li><strong>評鑑領域</strong> — 當期刊屬於多個領域時，會列出所有領域（最多 50 個；例如 <em>Arquivos Brasileiros de Oftalmologia</em> 列於 20 個領域中）；</li>
+<li><strong>歷年評鑑紀錄</strong>，每個查到的期間佔一行：<code>2010-2012: B1</code>、<code>2021-2024: A4</code>。</li>
+</ul>
+<ol start="3">
+<li>您可使用熟悉的 NVDA 瀏覽模式按鍵來瀏覽報告：<strong>H</strong> 跳至標題、<strong>K</strong> 跳至連結、方向鍵逐行閱讀。報告提供 <strong>關閉</strong> 按鈕與 <strong>複製</strong> 按鈕（可將全文複製到剪貼簿）。</li>
+<li>在關閉按鈕上按下 <strong>Enter</strong>（或按下 <strong>Escape</strong>）即可返回。</li>
+</ol>
+<h3 id="63-評鑑期間的意義">6.3 評鑑期間的意義</h3>
+<p>內建資料庫涵蓋四個評鑑期間：</p>
+<table>
+<thead>
+<tr>
+<th>期間</th>
+<th>收錄範圍</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2010-2012</td>
+<td>部分收錄（僅包含部分期刊）</td>
+</tr>
+<tr>
+<td>2013-2016</td>
+<td>部分收錄</td>
+</tr>
+<tr>
+<td>2017-2020</td>
+<td>部分收錄</td>
+</tr>
+<tr>
+<td>2021-2024</td>
+<td>完整評鑑（包含所有期刊）</td>
+</tr>
+</tbody>
+</table>
+<p>當期刊在最近一次評鑑期間沒有紀錄時，按一下仍會回報最後查到的期間並清楚標示年份 — 例如 <code>Qualis B4 (2010-2012), ...</code>。</p>
+<blockquote>
+<p><strong>提示。</strong> 若要比較兩本期刊，請複製第一個 ISSN 並按下 <strong>NVDA+Shift+Q</strong>，接著複製第二個 ISSN 後再按一次。如果在第一次按下後過快按下第二次，附加元件會將其視為連按兩下並開啟第一本期刊的報告；請在兩次按鍵之間複製新的 ISSN（Ctrl+C）— 這樣即可重設按鍵計數。</p>
+</blockquote>
+<h3 id="64-其他情況下的語音朗讀結果">6.4 其他情況下的語音朗讀結果</h3>
+<table>
+<thead>
+<tr>
+<th>發生情況</th>
+<th>您會聽到的內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>剪貼簿沒有文字或無法讀取</td>
+<td><code>剪貼簿為空或格式無效。</code></td>
+</tr>
+<tr>
+<td>文字中沒有檢查碼有效的 ISSN</td>
+<td><code>剪貼簿中找不到有效的 ISSN。</code></td>
+</tr>
+<tr>
+<td>ISSN 有效但不在資料庫中</td>
+<td><code>在 Qualis 資料庫中找不到 ISSN 0000-0000。</code></td>
+</tr>
+<tr>
+<td>找到期刊</td>
+<td><code>Qualis &lt;分級&gt; (&lt;期間&gt;), &lt;期刊名稱&gt;</code></td>
+</tr>
+<tr>
+<td>無法讀取資料庫索引</td>
+<td><code>無法讀取資料庫。</code>（詳細資訊請見 NVDA 日誌）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-給全盲與低視能使用者的提示">7. 給全盲與低視能使用者的提示</h2>
+<ul>
+<li>查詢結果會透過 NVDA 語音朗讀，因此適用於任何語音合成器與任何語速。</li>
+<li>連按兩下開啟的報告為 NVDA 原生的可瀏覽 HTML 視窗：會遵循您的 NVDA 設定（標點符號等級、瀏覽模式、連結朗讀）。</li>
+<li>在報告中，按下 <strong>複製</strong> 按鈕即可複製完整文字，方便貼入電子郵件、報告或試算表。</li>
+<li>不會儲存任何資料：本附加元件不會保留您的查詢紀錄，也不會寫入任何檔案。</li>
+</ul>
+<h2 id="8-設定">8. 設定</h2>
+<p>本附加元件沒有設定面板，無需設定任何選項。快速鍵可在 <strong>NVDA 功能表 → 偏好設定 → 輸入手勢 → Academic Qualis</strong> 中變更。</p>
+<h2 id="9-疑難排解">9. 疑難排解</h2>
+<ul>
+<li><strong>「剪貼簿為空或格式無效」</strong> — 剪貼簿中沒有文字，或是其他應用程式正在佔用剪貼簿。請重新複製 ISSN 後再試一次。</li>
+<li><strong>「剪貼簿中找不到有效的 ISSN」</strong> — 請確認複製的文字中包含 ISSN；檢查碼（最後一碼，可能為 <code>X</code>）必須正確。有效 ISSN 範例：<code>0004-2749</code>。</li>
+<li><strong>「在 Qualis 資料庫中找不到 ISSN ...」</strong> — 該期刊未列入 Qualis 評鑑（或其 ISSN 已變更）。請核對期刊上印製的 ISSN，或於 CAPES / Plataforma Sucupira 網頁確認。</li>
+<li><strong>「無法讀取資料庫」</strong> — 附加元件的資料檔已損毀；請重新安裝附加元件。詳細資訊會記錄於 NVDA 日誌中（<strong>NVDA 功能表 → 工具 → 檢視日誌</strong>）。</li>
+<li><strong>附加元件沒有任何語音反應</strong> — 請在 <strong>輸入手勢</strong> 中確認手勢設定，並於 <strong>附加元件商店 → 已安裝的附加元件</strong> 中確認已啟用本附加元件。</li>
+</ul>
+<h2 id="10-版本紀錄">10. 版本紀錄</h2>
+<h3 id="100">1.0.0</h3>
+<ul>
+<li>首次發布。</li>
+<li>依據 ISSN 查詢 Qualis Capes 分級，具備 ISO 3297 檢查碼驗證功能。</li>
+<li>按一下朗讀最新分級（含評鑑期間），連按兩下開啟完整歷年紀錄報告。</li>
+<li>內建 Qualis 2010-2024 資料庫（2021-2024 為完整版），並附有各期刊的評鑑領域清單。</li>
+<li>介面與使用手冊已翻譯為 17 種語言。</li>
+</ul>
+<h2 id="11-隱私權">11. 隱私權</h2>
+<p>本附加元件完全離線運作：僅讀取您複製到剪貼簿的文字以及隨套件附帶的本機資料庫。不會連線至網際網路、不會傳送資料，也不會寫入檔案。</p>
+<h2 id="12-授權條款">12. 授權條款</h2>
+<p>GPL v2 — 與 NVDA 採用相同授權條款。</p>
+<h2 id="13-致謝">13. 致謝</h2>
+<ul>
+<li>作者：Melhym Quemel — <a href="mailto:mpquemel@gmail.com">mpquemel@gmail.com</a></li>
+<li>資料來源：CAPES / Plataforma Sucupira。</li>
+</ul>
+
+    </main>
+</body>
+</html>

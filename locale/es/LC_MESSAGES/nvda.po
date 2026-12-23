@@ -1,0 +1,79 @@
+# Academic Qualis Capes add-on for NVDA
+msgid ""
+msgstr ""
+"Project-Id-Version: academicqualis 1.0.0\n"
+"Report-Msgid-Bugs-To: mpquemel@gmail.com\n"
+"POT-Creation-Date: 2026-12-23 00:00+0000\n"
+"PO-Revision-Date: 2026-12-23 00:00+0000\n"
+"Last-Translator: Melhym Quemel <mpquemel@gmail.com>\n"
+"Language: es\n"
+"Language-Team: es <es@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.17.0\n"
+
+#: globalPlugins/academicqualis/__init__.py:53
+#: globalPlugins/academicqualis/__init__.py:56
+#: globalPlugins/academicqualis/__init__.py:58
+#: globalPlugins/academicqualis/__init__.py:72
+#: globalPlugins/academicqualis/__init__.py:74
+#: globalPlugins/academicqualis/__init__.py:78
+msgid "Not informed"
+msgstr "No informado"
+
+#: globalPlugins/academicqualis/__init__.py:63
+msgid "Qualis Capes history"
+msgstr "Historial de Qualis Capes"
+
+#: globalPlugins/academicqualis/__init__.py:28
+msgid "Checks the Qualis CAPES stratum of the ISSN in the clipboard"
+msgstr "Consulta el estrato Qualis CAPES del ISSN en el portapapeles"
+
+#: globalPlugins/academicqualis/__init__.py:29
+msgid "Academic Qualis"
+msgstr "Academic Qualis"
+
+#: globalPlugins/academicqualis/__init__.py:38
+msgid "Clipboard empty or invalid format."
+msgstr "Portapapeles vacío o formato no válido."
+
+#: globalPlugins/academicqualis/__init__.py:82
+msgid "Qualis Capes historical report"
+msgstr "Informe histórico de Qualis Capes"
+
+#: globalPlugins/academicqualis/__init__.py:83
+msgid "Journal"
+msgstr "Revista"
+
+#: globalPlugins/academicqualis/__init__.py:84
+msgid "ISSN"
+msgstr "ISSN"
+
+#: globalPlugins/academicqualis/__init__.py:85
+msgid "Areas"
+msgstr "Áreas"
+
+#: globalPlugins/academicqualis/__init__.py:86
+msgid "Evaluation history"
+msgstr "Historial de evaluación"
+
+#: globalPlugins/academicqualis/__init__.py:57
+#, python-brace-format
+msgid "Qualis {estrato} ({periodo}), {titulo}"
+msgstr "Qualis {estrato} ({periodo}), {titulo}"
+
+#: globalPlugins/academicqualis/db_manager.py:39
+msgid "Failed to read the database."
+msgstr "Error al leer la base de datos."
+
+#: globalPlugins/academicqualis/service.py:48
+msgid "No valid ISSN found in the clipboard."
+msgstr "No se encontró ningún ISSN válido en el portapapeles."
+
+#: globalPlugins/academicqualis/service.py:55
+#, python-brace-format
+msgid "ISSN {issn} not found in the Qualis database."
+msgstr "ISSN {issn} no encontrado en la base de datos Qualis."
+

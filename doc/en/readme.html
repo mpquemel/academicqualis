@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Qualis — User Manual</title>
+    <style>
+:root { --primary: #0056b3; --text: #222; --bg: #fafafa; --code-bg: #f0f0f0; }
+* { box-sizing: border-box; }
+body { font-family: sans-serif; line-height: 1.8; max-width: 860px; margin: 0 auto; padding: 20px; background: var(--bg); color: var(--text); }
+h1 { color: var(--primary); border-bottom: 3px solid var(--primary); padding-bottom: 8px; }
+h2 { color: var(--primary); margin-top: 34px; }
+h3 { color: #333; }
+a { color: var(--primary); }
+a:focus, a:hover { text-decoration: none; outline: 2px solid var(--primary); }
+code, kbd { background: var(--code-bg); padding: 2px 6px; border-radius: 4px; font-family: monospace; }
+kbd { border: 1px solid #ccc; box-shadow: 0 1px 0 #ccc; }
+pre { background: var(--code-bg); padding: 12px; border-radius: 4px; overflow-x: auto; }
+pre code { padding: 0; }
+ul, ol { margin: 10px 0; padding-left: 22px; }
+li { margin: 6px 0; }
+.note { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px; margin: 15px 0; border-radius: 4px; }
+.warning { background: #f8d7da; border-left: 4px solid #dc3545; padding: 12px; margin: 15px 0; border-radius: 4px; }
+.tip { background: #d1e7dd; border-left: 4px solid #198754; padding: 12px; margin: 15px 0; border-radius: 4px; }
+table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+th, td { border: 1px solid #ddd; padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: var(--primary); color: #fff; }
+tr:nth-child(even) { background: #f4f4f4; }
+.skip-link { position: absolute; top: -40px; left: 0; background: var(--primary); color: #fff; padding: 8px; text-decoration: none; }
+.skip-link:focus { top: 0; }
+nav ul { list-style: none; padding: 0; }
+nav li { margin: 4px 0; }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header role="banner">
+        <h1>Academic Qualis — User Manual</h1>
+    </header>
+
+    <nav role="navigation" aria-label="Table of Contents">
+        <h2>Table of Contents</h2>
+        <ul>
+            <li><a href="#1-description">1. Description</a></li>
+            <li><a href="#2-requirements">2. Requirements</a></li>
+            <li><a href="#3-installation">3. Installation</a></li>
+            <li><a href="#4-commands-and-keyboard-shortcuts">4. Commands and Keyboard Shortcuts</a></li>
+            <li><a href="#5-how-the-issn-is-read">5. How the ISSN is read</a></li>
+            <li><a href="#6-step-by-step-usage">6. Step-by-step usage</a></li>
+            <li><a href="#7-tips-for-blind-and-low-vision-users">7. Tips for blind and low-vision users</a></li>
+            <li><a href="#8-configuration">8. Configuration</a></li>
+            <li><a href="#9-troubleshooting">9. Troubleshooting</a></li>
+            <li><a href="#10-version-history">10. Version History</a></li>
+            <li><a href="#11-privacy">11. Privacy</a></li>
+            <li><a href="#12-license">12. License</a></li>
+            <li><a href="#13-credits">13. Credits</a></li>
+        </ul>
+    </nav>
+
+    <main id="main-content" role="main">
+
+<p><strong>Version 1.0.0</strong> · Author: <strong>Melhym Quemel</strong> — <a href="mailto:mpquemel@gmail.com">mpquemel@gmail.com</a> · <a href="https://github.com/mpquemel/academicqualis">Project page</a></p>
+<h2 id="1-description">1. Description</h2>
+<p><strong>Academic Qualis</strong> (<code>academicqualis</code>) is an NVDA add-on that checks, in one keystroke, the <strong>Qualis CAPES</strong> stratum of a scientific journal from its <strong>ISSN</strong> copied to the clipboard.</p>
+<p>With a single shortcut you can:</p>
+<ul>
+<li>Hear the most recent stratum of the journal and the evaluation period (for example, <code>Qualis A4 (2021-2024), Arquivos Brasileiros de Oftalmologia</code>).</li>
+<li>Open a history report with every evaluation period found in the database and all evaluation areas of the journal.</li>
+<li>Work completely <strong>offline</strong>: the database is built into the add-on; no network access is made and nothing is sent anywhere.</li>
+</ul>
+<p>The add-on is aimed at researchers, students, editors and reviewers who need to know the Qualis stratum while reading an article, writing a paper or comparing candidate journals.</p>
+<h2 id="2-requirements">2. Requirements</h2>
+<ul>
+<li><strong>NVDA 2026.1 or later</strong> (Python 3.13, 64-bit).</li>
+<li><strong>Windows 10 or later</strong>.</li>
+<li><strong>No internet connection required</strong> — the base is local and read-only.</li>
+</ul>
+<h2 id="3-installation">3. Installation</h2>
+<ol>
+<li>Download the <code>academicqualis-1.0.0.nvda-addon</code> package.</li>
+<li>Open the file directly, or go to <strong>NVDA menu → Tools → Add-on Store → Install from external source</strong> and select the downloaded file.</li>
+<li>Confirm the installation prompt and restart NVDA when asked.</li>
+<li>Press <strong>NVDA+Shift+Q</strong> to check an ISSN.</li>
+</ol>
+<p>To remove it later: <strong>NVDA menu → Tools → Add-on Store → Installed add-ons → Academic Qualis → Remove</strong>.</p>
+<h2 id="4-commands-and-keyboard-shortcuts">4. Commands and Keyboard Shortcuts</h2>
+<table>
+<thead>
+<tr>
+<th>Shortcut</th>
+<th>Category</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>NVDA+Shift+Q</strong></td>
+<td>Academic Qualis</td>
+<td>Checks the ISSN in the clipboard. <strong>Single tap:</strong> announces the most recent stratum and period. <strong>Double tap:</strong> opens the Qualis Capes history report. <strong>Third tap or more:</strong> ignored (no extra window).</td>
+</tr>
+</tbody>
+</table>
+<p>You can customize this gesture at any time in <strong>NVDA menu → Preferences → Input Gestures → Academic Qualis</strong>.</p>
+<blockquote>
+<p><strong>Tip.</strong> The script is marked as &quot;speak on demand&quot;: in NVDA's speech mode <em>on demand</em> (speech on request), pressing <strong>NVDA+Shift+Q</strong> still speaks the result, because the command is an explicit request from the user.</p>
+</blockquote>
+<h2 id="5-how-the-issn-is-read">5. How the ISSN is read</h2>
+<ol>
+<li>Copy text that contains an ISSN — it does not need to be only the ISSN. For example, you can select the whole sentence <code>Published in Revista X, ISSN 0004-2749, vol. 13</code> and press <strong>Ctrl+C</strong>.</li>
+<li>Press <strong>NVDA+Shift+Q</strong>.</li>
+<li>The add-on extracts the first <strong>valid</strong> ISSN from the text: it accepts the formats <code>1234-5678</code> (with hyphen) and <code>12345678</code> (without hyphen), case-insensitive for the check digit <code>X</code>.</li>
+<li>The ISSN is validated with its <strong>check digit</strong> (ISO 3297). Numbers that are not a real ISSN — a CEP, a date like <code>20260708</code>, a phone number — are ignored and the search continues along the text.</li>
+<li>Only after validation the journal is looked up in the built-in database.</li>
+</ol>
+<blockquote>
+<p><strong>Note.</strong> If several ISSNs appear in the copied text, the first valid one is used. For a different one, copy just that ISSN or adjust the selection.</p>
+</blockquote>
+<h2 id="6-step-by-step-usage">6. Step-by-step usage</h2>
+<h3 id="61-single-tap-quick-stratum">6.1 Single tap — quick stratum</h3>
+<ol>
+<li>Copy an ISSN, for example <code>0004-2749</code>.</li>
+<li>Press <strong>NVDA+Shift+Q</strong> once.</li>
+<li>NVDA announces: <code>Qualis A4 (2021-2024), Arquivos Brasileiros de Oftalmologia (Impresso)</code>.</li>
+</ol>
+<p>The announcement always includes the evaluation period, so a journal whose last evaluation is older than the current quadrennium is not confused with a current one.</p>
+<h3 id="62-double-tap-full-history-report">6.2 Double tap — full history report</h3>
+<ol>
+<li>With the same ISSN still in the clipboard, press <strong>NVDA+Shift+Q</strong> again (quickly).</li>
+<li>NVDA opens the <strong>Qualis Capes history</strong> report in HTML browse mode, with:</li>
+</ol>
+<ul>
+<li>the <strong>journal title</strong>;</li>
+<li>the <strong>ISSN</strong>;</li>
+<li>the <strong>evaluation areas</strong> — when the journal has more than one area, all of them are listed (up to 50; e.g. <em>Arquivos Brasileiros de Oftalmologia</em> appears in 20 areas);</li>
+<li>the <strong>evaluation history</strong>, one line per period found: <code>2010-2012: B1</code>, <code>2021-2024: A4</code>.</li>
+</ul>
+<ol start="3">
+<li>Navigate the report with the usual NVDA browse mode keys: <strong>H</strong> for headings, <strong>K</strong> for links, arrows to read line by line. The report has a <strong>Close</strong> button and a <strong>Copy</strong> button (to copy the text to the clipboard).</li>
+<li>Press <strong>Enter</strong> on the Close button (or <strong>Escape</strong>) to return.</li>
+</ol>
+<h3 id="63-what-the-periods-mean">6.3 What the periods mean</h3>
+<p>The built-in database covers four evaluation periods:</p>
+<table>
+<thead>
+<tr>
+<th>Period</th>
+<th>Coverage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2010-2012</td>
+<td>Partial (only part of the journals appear)</td>
+</tr>
+<tr>
+<td>2013-2016</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>2017-2020</td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>2021-2024</td>
+<td>Complete evaluation (all journals)</td>
+</tr>
+</tbody>
+</table>
+<p>When the journal has no evaluation in the most recent period, the single tap still shows the last period found, clearly dated — for example <code>Qualis B4 (2010-2012), ...</code>.</p>
+<blockquote>
+<p><strong>Tip.</strong> To compare two journals, copy the first ISSN, press <strong>NVDA+Shift+Q</strong>, then copy the second ISSN and press again. If the second press is too fast after the first, the add-on understands it as a double tap and opens the report of the first journal; copy the new ISSN (Ctrl+C) between the two presses — that resets the sequence.</p>
+</blockquote>
+<h3 id="64-reading-the-result-in-other-situations">6.4 Reading the result in other situations</h3>
+<table>
+<thead>
+<tr>
+<th>What happens</th>
+<th>What you hear</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clipboard has no text or cannot be read</td>
+<td><code>Clipboard empty or invalid format.</code></td>
+</tr>
+<tr>
+<td>Text has no ISSN with a valid check digit</td>
+<td><code>No valid ISSN found in the clipboard.</code></td>
+</tr>
+<tr>
+<td>Valid ISSN but not in the database</td>
+<td><code>ISSN 0000-0000 not found in the Qualis database.</code></td>
+</tr>
+<tr>
+<td>Journal found</td>
+<td><code>Qualis &lt;stratum&gt; (&lt;period&gt;), &lt;title&gt;</code></td>
+</tr>
+<tr>
+<td>Database index cannot be read</td>
+<td><code>Failed to read the database.</code> (details in the NVDA log)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-tips-for-blind-and-low-vision-users">7. Tips for blind and low-vision users</h2>
+<ul>
+<li>The result is announced through NVDA's speech, so it works with any synthesizer and at any speech rate.</li>
+<li>The double-tap report is a native NVDA browseable HTML window: it respects your NVDA settings (punctuation level, browse mode, reading of links).</li>
+<li>On the report, the <strong>Copy</strong> button copies the whole text so you can paste it into an e-mail, a report or a spreadsheet.</li>
+<li>Nothing is stored: the add-on does not keep a history of your queries and does not write any file.</li>
+</ul>
+<h2 id="8-configuration">8. Configuration</h2>
+<p>There is no settings panel: the add-on has no options to configure. The shortcut can be changed in <strong>NVDA menu → Preferences → Input Gestures → Academic Qualis</strong>.</p>
+<h2 id="9-troubleshooting">9. Troubleshooting</h2>
+<ul>
+<li><strong>&quot;Clipboard empty or invalid format&quot;</strong> — the clipboard has no text or another application is holding it. Copy the ISSN again and repeat.</li>
+<li><strong>&quot;No valid ISSN found in the clipboard&quot;</strong> — check that the copied text has an ISSN; the check digit must be correct (the last digit, which may be <code>X</code>). Example of a valid ISSN: <code>0004-2749</code>.</li>
+<li><strong>&quot;ISSN ... not found in the Qualis database&quot;</strong> — the journal is not evaluated in Qualis (or its ISSN changed). Check the ISSN printed by the journal or in the CAPES/Plataforma Sucupira page.</li>
+<li><strong>&quot;Failed to read the database&quot;</strong> — the add-on's data file is damaged; reinstall the add-on. Details appear in the NVDA log (<strong>NVDA menu → Tools → View log</strong>).</li>
+<li><strong>The add-on says nothing</strong> — confirm the gesture in <strong>Input Gestures</strong> and that the add-on is enabled in <strong>Add-on Store → Installed add-ons</strong>.</li>
+</ul>
+<h2 id="10-version-history">10. Version History</h2>
+<h3 id="100">1.0.0</h3>
+<ul>
+<li>Initial release.</li>
+<li>ISSN-based Qualis Capes query, with ISO 3297 check-digit validation.</li>
+<li>Single tap for the most recent stratum (with evaluation period), double tap for the full history report.</li>
+<li>Built-in Qualis 2010-2024 database (2021-2024 complete), with the list of evaluation areas per journal.</li>
+<li>Interface and manual translated into 17 languages.</li>
+</ul>
+<h2 id="11-privacy">11. Privacy</h2>
+<p>The add-on works entirely offline: it reads only the clipboard text you copied and the local database shipped with the package. It does not connect to the internet, does not send data and does not write files.</p>
+<h2 id="12-license">12. License</h2>
+<p>GPL v2 — same license as NVDA.</p>
+<h2 id="13-credits">13. Credits</h2>
+<ul>
+<li>Author: Melhym Quemel — <a href="mailto:mpquemel@gmail.com">mpquemel@gmail.com</a></li>
+<li>Data: CAPES / Plataforma Sucupira.</li>
+</ul>
+
+    </main>
+</body>
+</html>

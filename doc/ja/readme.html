@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Qualis — ユーザーマニュアル</title>
+    <style>
+:root { --primary: #0056b3; --text: #222; --bg: #fafafa; --code-bg: #f0f0f0; }
+* { box-sizing: border-box; }
+body { font-family: sans-serif; line-height: 1.8; max-width: 860px; margin: 0 auto; padding: 20px; background: var(--bg); color: var(--text); }
+h1 { color: var(--primary); border-bottom: 3px solid var(--primary); padding-bottom: 8px; }
+h2 { color: var(--primary); margin-top: 34px; }
+h3 { color: #333; }
+a { color: var(--primary); }
+a:focus, a:hover { text-decoration: none; outline: 2px solid var(--primary); }
+code, kbd { background: var(--code-bg); padding: 2px 6px; border-radius: 4px; font-family: monospace; }
+kbd { border: 1px solid #ccc; box-shadow: 0 1px 0 #ccc; }
+pre { background: var(--code-bg); padding: 12px; border-radius: 4px; overflow-x: auto; }
+pre code { padding: 0; }
+ul, ol { margin: 10px 0; padding-left: 22px; }
+li { margin: 6px 0; }
+.note { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px; margin: 15px 0; border-radius: 4px; }
+.warning { background: #f8d7da; border-left: 4px solid #dc3545; padding: 12px; margin: 15px 0; border-radius: 4px; }
+.tip { background: #d1e7dd; border-left: 4px solid #198754; padding: 12px; margin: 15px 0; border-radius: 4px; }
+table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+th, td { border: 1px solid #ddd; padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: var(--primary); color: #fff; }
+tr:nth-child(even) { background: #f4f4f4; }
+.skip-link { position: absolute; top: -40px; left: 0; background: var(--primary); color: #fff; padding: 8px; text-decoration: none; }
+.skip-link:focus { top: 0; }
+nav ul { list-style: none; padding: 0; }
+nav li { margin: 4px 0; }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">メイン コンテンツへスキップ</a>
+
+    <header role="banner">
+        <h1>Academic Qualis — ユーザーマニュアル</h1>
+    </header>
+
+    <nav role="navigation" aria-label="目次">
+        <h2>目次</h2>
+        <ul>
+            <li><a href="#1-概要">1. 概要</a></li>
+            <li><a href="#2-動作要件">2. 動作要件</a></li>
+            <li><a href="#3-インストール">3. インストール</a></li>
+            <li><a href="#4-コマンドとキーボードショートカット">4. コマンドとキーボードショートカット</a></li>
+            <li><a href="#5-issnの読み取り方法">5. ISSNの読み取り方法</a></li>
+            <li><a href="#6-使い方の手順">6. 使い方の手順</a></li>
+            <li><a href="#7-全盲ロービジョンのユーザー向けのヒント">7. 全盲・ロービジョンのユーザー向けのヒント</a></li>
+            <li><a href="#8-設定">8. 設定</a></li>
+            <li><a href="#9-トラブルシューティング">9. トラブルシューティング</a></li>
+            <li><a href="#10-バージョン履歴">10. バージョン履歴</a></li>
+            <li><a href="#11-プライバシー">11. プライバシー</a></li>
+            <li><a href="#12-ライセンス">12. ライセンス</a></li>
+            <li><a href="#13-クレジット">13. クレジット</a></li>
+        </ul>
+    </nav>
+
+    <main id="main-content" role="main">
+
+<p><strong>バージョン 1.0.0</strong> · 作者: <strong>Melhym Quemel</strong> — <a href="mailto:mpquemel@gmail.com">mpquemel@gmail.com</a> · <a href="https://github.com/mpquemel/academicqualis">プロジェクトページ</a></p>
+<h2 id="1-概要">1. 概要</h2>
+<p><strong>Academic Qualis</strong> (<code>academicqualis</code>) は、クリップボードにコピーされた <strong>ISSN</strong> から、学術雑誌の <strong>Qualis CAPES</strong> 評価区分を1回のキー操作で確認できるNVDAアドオンです。</p>
+<p>1つのショートカットキーで次のことができます。</p>
+<ul>
+<li>学術雑誌の最新の評価区分と評価期間を音声で聞くことができます（例：<code>Qualis A4 (2021-2024), Arquivos Brasileiros de Oftalmologia</code>）。</li>
+<li>データベースに登録されているすべての評価期間と、その学術雑誌のすべての評価分野をまとめた履歴レポートを開けます。</li>
+<li>完全に <strong>オフライン</strong> で動作します。データベースはアドオンに内蔵されているため、ネットワーク接続は一切行われず、データが外部へ送信されることもありません。</li>
+</ul>
+<p>このアドオンは、論文の閲読や執筆、投稿先候補の学術雑誌の比較を行う際にQualisの評価区分を確認したい研究者、学生、編集者、査読者を対象としています。</p>
+<h2 id="2-動作要件">2. 動作要件</h2>
+<ul>
+<li><strong>NVDA 2026.1 以降</strong>（Python 3.13、64-bit）。</li>
+<li><strong>Windows 10 以降</strong>。</li>
+<li><strong>インターネット接続は不要</strong> — データベースはローカルに保存された読み取り専用です。</li>
+</ul>
+<h2 id="3-インストール">3. インストール</h2>
+<ol>
+<li><code>academicqualis-1.0.0.nvda-addon</code> パッケージをダウンロードします。</li>
+<li>ファイルを直接開くか、<strong>NVDAメニュー → ツール → アドオンストア → 外部ソースからインストール</strong> を開き、ダウンロードしたファイルを選択します。</li>
+<li>インストールの確認ダイアログで承認し、求められたらNVDAを再起動します。</li>
+<li><strong>NVDA+Shift+Q</strong> を押してISSNを確認します。</li>
+</ol>
+<p>後でアンインストールするには、<strong>NVDAメニュー → ツール → アドオンストア → インストール済みのアドオン → Academic Qualis → 削除</strong> を選択します。</p>
+<h2 id="4-コマンドとキーボードショートカット">4. コマンドとキーボードショートカット</h2>
+<table>
+<thead>
+<tr>
+<th>ショートカット</th>
+<th>カテゴリ</th>
+<th>動作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>NVDA+Shift+Q</strong></td>
+<td>Academic Qualis</td>
+<td>クリップボード内のISSNを確認します。<strong>シングルタップ：</strong> 最新の評価区分と評価期間を読み上げます。<strong>ダブルタップ：</strong> Qualis Capes 履歴レポートを開きます。<strong>3回目以降のタップ：</strong> 無視されます（余分なウィンドウは開きません）。</td>
+</tr>
+</tbody>
+</table>
+<p>このジェスチャーは、<strong>NVDAメニュー → 設定 → 入力ジェスチャー → Academic Qualis</strong> からいつでもカスタマイズできます。</p>
+<blockquote>
+<p><strong>ヒント：</strong> このスクリプトは「オンデマンド読み上げ」として登録されています。NVDAの音声モードが <em>オンデマンド</em>（要求時のみ読み上げ）の場合でも、このコマンドはユーザーからの明示的な要求であるため、<strong>NVDA+Shift+Q</strong> を押すと結果が読み上げられます。</p>
+</blockquote>
+<h2 id="5-issnの読み取り方法">5. ISSNの読み取り方法</h2>
+<ol>
+<li>ISSNを含むテキストをコピーします。ISSNだけを選択する必要はありません。たとえば、<code>Revista X、ISSN 0004-2749、第13巻に掲載</code> のような文全体を選択して <strong>Ctrl+C</strong> を押すことができます。</li>
+<li><strong>NVDA+Shift+Q</strong> を押します。</li>
+<li>アドオンはテキストから最初に見つかった <strong>有効な</strong> ISSNを抽出します。<code>1234-5678</code>（ハイフンあり）と <code>12345678</code>（ハイフンなし）の両方の形式に対応しており、チェックディジット <code>X</code> の大文字・小文字は区別しません。</li>
+<li>ISSNは <strong>チェックディジット</strong>（ISO 3297）で検証されます。郵便番号（CEPなど）、<code>20260708</code> のような日付、電話番号など、ISSNではない数値は無視され、テキストの後続部分の検索が続行されます。</li>
+<li>検証に通過した場合のみ、内蔵データベースで該当する学術雑誌を検索します。</li>
+</ol>
+<blockquote>
+<p><strong>注記：</strong> コピーしたテキストに複数のISSNが含まれている場合、最初に見つかった有効なISSNが使用されます。別のISSNを調べるには、そのISSNだけをコピーするか、選択範囲を調整してください。</p>
+</blockquote>
+<h2 id="6-使い方の手順">6. 使い方の手順</h2>
+<h3 id="61-シングルタップ-評価区分のクイック確認">6.1 シングルタップ — 評価区分のクイック確認</h3>
+<ol>
+<li><code>0004-2749</code> のようにISSNをコピーします。</li>
+<li><strong>NVDA+Shift+Q</strong> を1回押します。</li>
+<li>NVDAが <code>Qualis A4 (2021-2024), Arquivos Brasileiros de Oftalmologia (Impresso)</code> と読み上げます。</li>
+</ol>
+<p>読み上げには常に評価期間が含まれるため、最終評価が現在の4年間評価期間より古い学術雑誌を最新の評価と混同することはありません。</p>
+<h3 id="62-ダブルタップ-詳細な履歴レポート">6.2 ダブルタップ — 詳細な履歴レポート</h3>
+<ol>
+<li>同じISSNがクリップボードにある状態で、<strong>NVDA+Shift+Q</strong> を（素早く）もう1回押します。</li>
+<li>NVDAが <strong>Qualis Capes 履歴</strong> レポートをHTMLのブラウズモードで開きます。レポートには以下が含まれます。</li>
+</ol>
+<ul>
+<li><strong>学術雑誌名</strong></li>
+<li><strong>ISSN</strong></li>
+<li><strong>評価分野</strong> — 複数の分野に該当する場合は、すべての分野が一覧表示されます（最大50分野。たとえば、<em>Arquivos Brasileiros de Oftalmologia</em> は20分野に掲載されています）</li>
+<li><strong>評価履歴</strong> — 見つかった期間ごとに1行で表示されます（<code>2010-2012: B1</code>、<code>2021-2024: A4</code> など）</li>
+</ul>
+<ol start="3">
+<li>レポート内は通常のNVDAブラウズモードのキーで操作できます。見出し移動は <strong>H</strong>、リンク移動は <strong>K</strong>、1行ずつの読み上げは矢印キーを使用します。レポートには <strong>閉じる</strong> ボタンと <strong>コピー</strong> ボタン（テキストをクリップボードにコピー）があります。</li>
+<li>閉じるボタンで <strong>Enter</strong> を押す（または <strong>Escape</strong> を押す）と元の画面に戻ります。</li>
+</ol>
+<h3 id="63-評価期間の意味">6.3 評価期間の意味</h3>
+<p>内蔵データベースは4つの評価期間を収録しています。</p>
+<table>
+<thead>
+<tr>
+<th>評価期間</th>
+<th>収録範囲</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2010-2012</td>
+<td>部分的（一部の学術雑誌のみ収録）</td>
+</tr>
+<tr>
+<td>2013-2016</td>
+<td>部分的</td>
+</tr>
+<tr>
+<td>2017-2020</td>
+<td>部分的</td>
+</tr>
+<tr>
+<td>2021-2024</td>
+<td>完全評価（すべての学術雑誌を収録）</td>
+</tr>
+</tbody>
+</table>
+<p>最新の評価期間に評価がない学術雑誌でも、シングルタップでは最後に確認された評価期間が明確な年代付きで読み上げられます（例：<code>Qualis B4 (2010-2012), ...</code>）。</p>
+<blockquote>
+<p><strong>ヒント：</strong> 2つの学術雑誌を比較するには、1つ目のISSNをコピーして <strong>NVDA+Shift+Q</strong> を押し、次に2つ目のISSNをコピーしてからもう一度押します。1回目の直後に2回目を素早く押しすぎると、アドオンはダブルタップと判断して1つ目の学術雑誌のレポートを開いてしまいます。2回の押下の間に新しいISSNをコピー（Ctrl+C）すると、連続押下のカウントがリセットされます。</p>
+</blockquote>
+<h3 id="64-その他の状況での読み上げ結果">6.4 その他の状況での読み上げ結果</h3>
+<table>
+<thead>
+<tr>
+<th>発生した状況</th>
+<th>読み上げられる内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>クリップボードにテキストがない、または読み取れない</td>
+<td><code>クリップボードが空か、形式が無効です。</code></td>
+</tr>
+<tr>
+<td>テキストに有効なチェックディジットを持つISSNが含まれていない</td>
+<td><code>クリップボードに有効なISSNが見つかりません。</code></td>
+</tr>
+<tr>
+<td>有効なISSNだがデータベースに登録されていない</td>
+<td><code>ISSN 0000-0000 はQualisデータベースに見つかりません。</code></td>
+</tr>
+<tr>
+<td>学術雑誌が見つかった</td>
+<td><code>Qualis &lt;評価区分&gt; (&lt;評価期間&gt;), &lt;誌名&gt;</code></td>
+</tr>
+<tr>
+<td>データベースのインデックスを読み込めない</td>
+<td><code>データベースの読み込みに失敗しました。</code>（詳細はNVDAのログを参照）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-全盲ロービジョンのユーザー向けのヒント">7. 全盲・ロービジョンのユーザー向けのヒント</h2>
+<ul>
+<li>結果はNVDAの音声出力で読み上げられるため、どの音声エンジンでも、どの読み上げ速度でも利用できます。</li>
+<li>ダブルタップで開くレポートはNVDA標準の閲覧可能なHTMLウィンドウなので、NVDAの設定（記号読み上げレベル、ブラウズモード、リンクの読み上げ）がそのまま反映されます。</li>
+<li>レポート内の <strong>コピー</strong> ボタンを押すと全文がコピーされるため、メール、報告書、表計算ソフトなどにそのまま貼り付けられます。</li>
+<li>データは一切保存されません。このアドオンは検索履歴を記録せず、ファイルへの書き込みも行いません。</li>
+</ul>
+<h2 id="8-設定">8. 設定</h2>
+<p>設定パネルはありません。このアドオンには設定が必要なオプションはありません。ショートカットは <strong>NVDAメニュー → 設定 → 入力ジェスチャー → Academic Qualis</strong> から変更できます。</p>
+<h2 id="9-トラブルシューティング">9. トラブルシューティング</h2>
+<ul>
+<li><strong>「クリップボードが空か、形式が無効です」</strong> — クリップボードにテキストが入っていないか、別のアプリケーションがクリップボードを占有しています。ISSNをもう一度コピーしてやり直してください。</li>
+<li><strong>「クリップボードに有効なISSNが見つかりません」</strong> — コピーしたテキストにISSNが含まれているか確認してください。チェックディジット（末尾の桁で、<code>X</code> になる場合もあります）が正しい必要があります。有効なISSNの例：<code>0004-2749</code>。</li>
+<li><strong>「ISSN ... はQualisデータベースに見つかりません」</strong> — その学術雑誌はQualisで評価されていない（またはISSNが変更された）可能性があります。学術雑誌に記載されているISSN、またはCAPES／Plataforma Sucupiraのページで確認してください。</li>
+<li><strong>「データベースの読み込みに失敗しました」</strong> — アドオンのデータファイルが破損しています。アドオンを再インストールしてください。詳細はNVDAのログ（<strong>NVDAメニュー → ツール → ログビューアー</strong>）で確認できます。</li>
+<li><strong>アドオンが何も読み上げない</strong> — <strong>入力ジェスチャー</strong> でショートカットを確認し、<strong>アドオンストア → インストール済みのアドオン</strong> でアドオンが有効になっているか確認してください。</li>
+</ul>
+<h2 id="10-バージョン履歴">10. バージョン履歴</h2>
+<h3 id="100">1.0.0</h3>
+<ul>
+<li>初回リリース。</li>
+<li>ISO 3297 準拠のチェックディジット検証を備えた、ISSNによる Qualis Capes 検索機能。</li>
+<li>シングルタップで最新の評価区分（評価期間付き）を読み上げ、ダブルタップで詳細な履歴レポートを表示。</li>
+<li>Qualis 2010-2024 データベース（2021-2024は完全版）および学術雑誌ごとの評価分野一覧を内蔵。</li>
+<li>インターフェースとマニュアルを17言語に翻訳。</li>
+</ul>
+<h2 id="11-プライバシー">11. プライバシー</h2>
+<p>このアドオンは完全にオフラインで動作します。読み取るのは、ユーザーがコピーしたクリップボードのテキストと、パッケージに同梱されているローカルデータベースのみです。インターネットに接続せず、データを送信せず、ファイルへの書き込みも行いません。</p>
+<h2 id="12-ライセンス">12. ライセンス</h2>
+<p>GPL v2 — NVDAと同じライセンスです。</p>
+<h2 id="13-クレジット">13. クレジット</h2>
+<ul>
+<li>作者: Melhym Quemel — <a href="mailto:mpquemel@gmail.com">mpquemel@gmail.com</a></li>
+<li>データ提供: CAPES / Plataforma Sucupira</li>
+</ul>
+
+    </main>
+</body>
+</html>

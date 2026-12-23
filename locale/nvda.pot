@@ -1,0 +1,71 @@
+# Academic Qualis Capes add-on for NVDA
+msgid ""
+msgstr ""
+"Project-Id-Version: academicqualis 1.0.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: globalPlugins/academicqualis/__init__.py:53
+#: globalPlugins/academicqualis/__init__.py:56
+#: globalPlugins/academicqualis/__init__.py:72
+#: globalPlugins/academicqualis/__init__.py:74
+#: globalPlugins/academicqualis/__init__.py:78
+#: globalPlugins/academicqualis/__init__.py:58
+msgid "Not informed"
+msgstr ""
+
+#: globalPlugins/academicqualis/__init__.py:63
+msgid "Qualis Capes history"
+msgstr ""
+
+#: globalPlugins/academicqualis/__init__.py:28
+msgid "Checks the Qualis CAPES stratum of the ISSN in the clipboard"
+msgstr ""
+
+#: globalPlugins/academicqualis/__init__.py:29
+msgid "Academic Qualis"
+msgstr ""
+
+#: globalPlugins/academicqualis/__init__.py:38
+msgid "Clipboard empty or invalid format."
+msgstr ""
+
+#: globalPlugins/academicqualis/__init__.py:82
+msgid "Qualis Capes historical report"
+msgstr ""
+
+#: globalPlugins/academicqualis/__init__.py:83
+msgid "Journal"
+msgstr ""
+
+#: globalPlugins/academicqualis/__init__.py:84
+msgid "ISSN"
+msgstr ""
+
+#: globalPlugins/academicqualis/__init__.py:85
+msgid "Areas"
+msgstr ""
+
+#: globalPlugins/academicqualis/__init__.py:86
+msgid "Evaluation history"
+msgstr ""
+
+#: globalPlugins/academicqualis/__init__.py:57
+#, python-brace-format
+msgid "Qualis {estrato} ({periodo}), {titulo}"
+msgstr ""
+
+#: globalPlugins/academicqualis/db_manager.py:39
+msgid "Failed to read the database."
+msgstr ""
+
+#: globalPlugins/academicqualis/service.py:48
+msgid "No valid ISSN found in the clipboard."
+msgstr ""
+
+#: globalPlugins/academicqualis/service.py:55
+#, python-brace-format
+msgid "ISSN {issn} not found in the Qualis database."
+msgstr ""
+

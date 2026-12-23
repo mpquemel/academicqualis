@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Qualis — Användarhandbok</title>
+    <style>
+:root { --primary: #0056b3; --text: #222; --bg: #fafafa; --code-bg: #f0f0f0; }
+* { box-sizing: border-box; }
+body { font-family: sans-serif; line-height: 1.8; max-width: 860px; margin: 0 auto; padding: 20px; background: var(--bg); color: var(--text); }
+h1 { color: var(--primary); border-bottom: 3px solid var(--primary); padding-bottom: 8px; }
+h2 { color: var(--primary); margin-top: 34px; }
+h3 { color: #333; }
+a { color: var(--primary); }
+a:focus, a:hover { text-decoration: none; outline: 2px solid var(--primary); }
+code, kbd { background: var(--code-bg); padding: 2px 6px; border-radius: 4px; font-family: monospace; }
+kbd { border: 1px solid #ccc; box-shadow: 0 1px 0 #ccc; }
+pre { background: var(--code-bg); padding: 12px; border-radius: 4px; overflow-x: auto; }
+pre code { padding: 0; }
+ul, ol { margin: 10px 0; padding-left: 22px; }
+li { margin: 6px 0; }
+.note { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px; margin: 15px 0; border-radius: 4px; }
+.warning { background: #f8d7da; border-left: 4px solid #dc3545; padding: 12px; margin: 15px 0; border-radius: 4px; }
+.tip { background: #d1e7dd; border-left: 4px solid #198754; padding: 12px; margin: 15px 0; border-radius: 4px; }
+table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+th, td { border: 1px solid #ddd; padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: var(--primary); color: #fff; }
+tr:nth-child(even) { background: #f4f4f4; }
+.skip-link { position: absolute; top: -40px; left: 0; background: var(--primary); color: #fff; padding: 8px; text-decoration: none; }
+.skip-link:focus { top: 0; }
+nav ul { list-style: none; padding: 0; }
+nav li { margin: 4px 0; }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Hoppa till huvudinnehåll</a>
+
+    <header role="banner">
+        <h1>Academic Qualis — Användarhandbok</h1>
+    </header>
+
+    <nav role="navigation" aria-label="Innehållsförteckning">
+        <h2>Innehållsförteckning</h2>
+        <ul>
+            <li><a href="#1-beskrivning">1. Beskrivning</a></li>
+            <li><a href="#2-krav">2. Krav</a></li>
+            <li><a href="#3-installation">3. Installation</a></li>
+            <li><a href="#4-kommandon-och-kortkommandon">4. Kommandon och kortkommandon</a></li>
+            <li><a href="#5-hur-issn-läses-av">5. Hur ISSN läses av</a></li>
+            <li><a href="#6-användning-steg-för-steg">6. Användning steg för steg</a></li>
+            <li><a href="#7-tips-för-blinda-och-synskadade-användare">7. Tips för blinda och synskadade användare</a></li>
+            <li><a href="#8-konfiguration">8. Konfiguration</a></li>
+            <li><a href="#9-felsökning">9. Felsökning</a></li>
+            <li><a href="#10-versionshistorik">10. Versionshistorik</a></li>
+            <li><a href="#11-integritet">11. Integritet</a></li>
+            <li><a href="#12-licens">12. Licens</a></li>
+            <li><a href="#13-erkännanden">13. Erkännanden</a></li>
+        </ul>
+    </nav>
+
+    <main id="main-content" role="main">
+
+<p><strong>Version 1.0.0</strong> · Författare: <strong>Melhym Quemel</strong> — <a href="mailto:mpquemel@gmail.com">mpquemel@gmail.com</a> · <a href="https://github.com/mpquemel/academicqualis">Projektsida</a></p>
+<h2 id="1-beskrivning">1. Beskrivning</h2>
+<p><strong>Academic Qualis</strong> (<code>academicqualis</code>) är ett NVDA-tillägg som med en enda tangenttryckning kontrollerar <strong>Qualis CAPES</strong>-nivån för en vetenskaplig tidskrift utifrån dess <strong>ISSN</strong> som kopierats till urklipp.</p>
+<p>Med ett enda kortkommando kan du:</p>
+<ul>
+<li>Höra tidskriftens senaste nivå och utvärderingsperiod (till exempel <code>Qualis A4 (2021-2024), Arquivos Brasileiros de Oftalmologia</code>).</li>
+<li>Öppna en historikrapport med alla utvärderingsperioder som finns i databasen och alla tidskriftens utvärderingsområden.</li>
+<li>Arbeta helt <strong>offline</strong>: databasen är inbyggd i tillägget, ingen nätverksåtkomst sker och ingenting skickas någonstans.</li>
+</ul>
+<p>Tillägget riktar sig till forskare, studenter, redaktörer och granskare som behöver känna till Qualis-nivån medan de läser en artikel, skriver en uppsats eller jämför tänkbara tidskrifter.</p>
+<h2 id="2-krav">2. Krav</h2>
+<ul>
+<li><strong>NVDA 2026.1 eller senare</strong> (Python 3.13, 64-bit).</li>
+<li><strong>Windows 10 eller senare</strong>.</li>
+<li><strong>Ingen internetanslutning krävs</strong> — databasen är lokal och skrivskyddad.</li>
+</ul>
+<h2 id="3-installation">3. Installation</h2>
+<ol>
+<li>Ladda ner paketet <code>academicqualis-1.0.0.nvda-addon</code>.</li>
+<li>Öppna filen direkt, eller gå till <strong>NVDA-menyn → Verktyg → Tilläggsbutik → Installera från extern källa</strong> och välj den nedladdade filen.</li>
+<li>Bekräfta installationsfrågan och starta om NVDA när du uppmanas till det.</li>
+<li>Tryck på <strong>NVDA+Shift+Q</strong> för att kontrollera ett ISSN.</li>
+</ol>
+<p>För att ta bort det senare: <strong>NVDA-menyn → Verktyg → Tilläggsbutik → Installerade tillägg → Academic Qualis → Ta bort</strong>.</p>
+<h2 id="4-kommandon-och-kortkommandon">4. Kommandon och kortkommandon</h2>
+<table>
+<thead>
+<tr>
+<th>Kortkommando</th>
+<th>Kategori</th>
+<th>Åtgärd</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>NVDA+Shift+Q</strong></td>
+<td>Academic Qualis</td>
+<td>Kontrollerar det ISSN som finns i urklipp. <strong>Enkeltryck:</strong> läser upp den senaste nivån och perioden. <strong>Dubbeltryck:</strong> öppnar historikrapporten för Qualis Capes. <strong>Tredje tryckningen eller fler:</strong> ignoreras (inget extra fönster).</td>
+</tr>
+</tbody>
+</table>
+<p>Du kan anpassa detta kommando när som helst i <strong>NVDA-menyn → Inställningar → Inmatningskommandon → Academic Qualis</strong>.</p>
+<blockquote>
+<p><strong>Tips.</strong> Skriptet är markerat som &quot;tala på begäran&quot;: i NVDA:s talläge <em>på begäran</em> (tal på förfrågan) läser <strong>NVDA+Shift+Q</strong> ändå upp resultatet, eftersom kommandot är en uttrycklig begäran från användaren.</p>
+</blockquote>
+<h2 id="5-hur-issn-läses-av">5. Hur ISSN läses av</h2>
+<ol>
+<li>Kopiera text som innehåller ett ISSN — det behöver inte bara vara själva ISSN-numret. Du kan till exempel markera hela meningen <code>Publicerad i Revista X, ISSN 0004-2749, vol. 13</code> och trycka på <strong>Ctrl+C</strong>.</li>
+<li>Tryck på <strong>NVDA+Shift+Q</strong>.</li>
+<li>Tillägget hämtar ut det första <strong>giltiga</strong> ISSN-numret ur texten: det godtar formaten <code>1234-5678</code> (med bindestreck) och <code>12345678</code> (utan bindestreck), utan skiftlägeskänslighet för kontrollsiffran <code>X</code>.</li>
+<li>ISSN-numret valideras med sin <strong>kontrollsiffra</strong> (ISO 3297). Nummer som inte är ett riktigt ISSN — ett postnummer, ett datum som <code>20260708</code>, ett telefonnummer — ignoreras och sökningen fortsätter genom texten.</li>
+<li>Först efter valideringen slås tidskriften upp i den inbyggda databasen.</li>
+</ol>
+<blockquote>
+<p><strong>Obs.</strong> Om flera ISSN förekommer i den kopierade texten används det första giltiga. För ett annat ISSN kopierar du bara det ISSN-numret eller justerar markeringen.</p>
+</blockquote>
+<h2 id="6-användning-steg-för-steg">6. Användning steg för steg</h2>
+<h3 id="61-enkeltryck-snabb-nivå">6.1 Enkeltryck — snabb nivå</h3>
+<ol>
+<li>Kopiera ett ISSN, till exempel <code>0004-2749</code>.</li>
+<li>Tryck på <strong>NVDA+Shift+Q</strong> en gång.</li>
+<li>NVDA läser upp: <code>Qualis A4 (2021-2024), Arquivos Brasileiros de Oftalmologia (Impresso)</code>.</li>
+</ol>
+<p>Uppläsningen innehåller alltid utvärderingsperioden, så att en tidskrift vars senaste utvärdering är äldre än den aktuella fyraårsperioden inte förväxlas med en aktuell.</p>
+<h3 id="62-dubbeltryck-fullständig-historikrapport">6.2 Dubbeltryck — fullständig historikrapport</h3>
+<ol>
+<li>Med samma ISSN fortfarande i urklipp trycker du på <strong>NVDA+Shift+Q</strong> igen (snabbt).</li>
+<li>NVDA öppnar rapporten <strong>Qualis Capes-historik</strong> i HTML-bläddringsläge, med:</li>
+</ol>
+<ul>
+<li><strong>tidskriftens titel</strong>;</li>
+<li><strong>ISSN</strong>;</li>
+<li><strong>utvärderingsområdena</strong> — när tidskriften har fler än ett område listas alla (upp till 50; t.ex. förekommer <em>Arquivos Brasileiros de Oftalmologia</em> inom 20 områden);</li>
+<li><strong>utvärderingshistoriken</strong>, en rad per hittad period: <code>2010-2012: B1</code>, <code>2021-2024: A4</code>.</li>
+</ul>
+<ol start="3">
+<li>Navigera i rapporten med NVDA:s vanliga tangenter för bläddringsläge: <strong>H</strong> för rubriker, <strong>K</strong> för länkar, piltangenter för att läsa rad för rad. Rapporten har knappen <strong>Stäng</strong> och knappen <strong>Kopiera</strong> (för att kopiera texten till urklipp).</li>
+<li>Tryck på <strong>Enter</strong> på knappen Stäng (eller <strong>Escape</strong>) för att återgå.</li>
+</ol>
+<h3 id="63-vad-perioderna-betyder">6.3 Vad perioderna betyder</h3>
+<p>Den inbyggda databasen omfattar fyra utvärderingsperioder:</p>
+<table>
+<thead>
+<tr>
+<th>Period</th>
+<th>Täckning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2010-2012</td>
+<td>Partiell (endast en del av tidskrifterna finns med)</td>
+</tr>
+<tr>
+<td>2013-2016</td>
+<td>Partiell</td>
+</tr>
+<tr>
+<td>2017-2020</td>
+<td>Partiell</td>
+</tr>
+<tr>
+<td>2021-2024</td>
+<td>Fullständig utvärdering (alla tidskrifter)</td>
+</tr>
+</tbody>
+</table>
+<p>När tidskriften inte har någon utvärdering under den senaste perioden visar enkeltrycket ändå den senast hittade perioden, tydligt daterad — till exempel <code>Qualis B4 (2010-2012), ...</code>.</p>
+<blockquote>
+<p><strong>Tips.</strong> För att jämföra två tidskrifter kopierar du det första ISSN-numret, trycker på <strong>NVDA+Shift+Q</strong>, kopierar sedan det andra ISSN-numret och trycker igen. Om den andra tryckningen kommer för snabbt efter den första tolkar tillägget det som ett dubbeltryck och öppnar rapporten för den första tidskriften; kopiera det nya ISSN-numret (Ctrl+C) mellan de två tryckningarna — då återställs sekvensen.</p>
+</blockquote>
+<h3 id="64-uppläsning-av-resultatet-i-andra-situationer">6.4 Uppläsning av resultatet i andra situationer</h3>
+<table>
+<thead>
+<tr>
+<th>Vad som händer</th>
+<th>Vad du hör</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Urklipp innehåller ingen text eller kan inte läsas</td>
+<td><code>Urklipp är tomt eller har ogiltigt format.</code></td>
+</tr>
+<tr>
+<td>Texten saknar ISSN med giltig kontrollsiffra</td>
+<td><code>Inget giltigt ISSN hittades i urklipp.</code></td>
+</tr>
+<tr>
+<td>Giltigt ISSN men finns inte i databasen</td>
+<td><code>ISSN 0000-0000 hittades inte i Qualis-databasen.</code></td>
+</tr>
+<tr>
+<td>Tidskrift hittad</td>
+<td><code>Qualis &lt;nivå&gt; (&lt;period&gt;), &lt;titel&gt;</code></td>
+</tr>
+<tr>
+<td>Databasindexet kan inte läsas</td>
+<td><code>Kunde inte läsa databasen.</code> (detaljer i NVDA-loggen)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-tips-för-blinda-och-synskadade-användare">7. Tips för blinda och synskadade användare</h2>
+<ul>
+<li>Resultatet läses upp via NVDA:s tal, så det fungerar med valfri talsyntes och i valfri talhastighet.</li>
+<li>Rapporten vid dubbeltryck är ett inbyggt HTML-fönster för bläddringsläge i NVDA: det följer dina NVDA-inställningar (skiljeteckennivå, bläddringsläge, uppläsning av länkar).</li>
+<li>I rapporten kopierar knappen <strong>Kopiera</strong> hela texten så att du kan klistra in den i ett e-postmeddelande, en rapport eller ett kalkylblad.</li>
+<li>Ingenting sparas: tillägget för ingen historik över dina sökningar och skriver inga filer.</li>
+</ul>
+<h2 id="8-konfiguration">8. Konfiguration</h2>
+<p>Det finns ingen inställningspanel: tillägget har inga alternativ att konfigurera. Kortkommandot kan ändras i <strong>NVDA-menyn → Inställningar → Inmatningskommandon → Academic Qualis</strong>.</p>
+<h2 id="9-felsökning">9. Felsökning</h2>
+<ul>
+<li><strong>&quot;Urklipp är tomt eller har ogiltigt format&quot;</strong> — urklipp innehåller ingen text eller så låser ett annat program det. Kopiera ISSN-numret igen och försök på nytt.</li>
+<li><strong>&quot;Inget giltigt ISSN hittades i urklipp&quot;</strong> — kontrollera att den kopierade texten innehåller ett ISSN; kontrollsiffran måste stämma (den sista siffran, som kan vara <code>X</code>). Exempel på ett giltigt ISSN: <code>0004-2749</code>.</li>
+<li><strong>&quot;ISSN ... hittades inte i Qualis-databasen&quot;</strong> — tidskriften är inte utvärderad i Qualis (eller så har dess ISSN ändrats). Kontrollera det ISSN som anges av tidskriften eller på CAPES/Plataforma Sucupira-sidan.</li>
+<li><strong>&quot;Kunde inte läsa databasen&quot;</strong> — tilläggets datafil är skadad; installera om tillägget. Detaljer visas i NVDA-loggen (<strong>NVDA-menyn → Verktyg → Visa logg</strong>).</li>
+<li><strong>Tillägget säger ingenting</strong> — kontrollera kommandot i <strong>Inmatningskommandon</strong> och att tillägget är aktiverat i <strong>Tilläggsbutik → Installerade tillägg</strong>.</li>
+</ul>
+<h2 id="10-versionshistorik">10. Versionshistorik</h2>
+<h3 id="100">1.0.0</h3>
+<ul>
+<li>Första utgåvan.</li>
+<li>ISSN-baserad sökning i Qualis Capes med validering av kontrollsiffra enligt ISO 3297.</li>
+<li>Enkeltryck för den senaste nivån (med utvärderingsperiod), dubbeltryck för fullständig historikrapport.</li>
+<li>Inbyggd Qualis 2010-2024-databas (2021-2024 fullständig), med listan över utvärderingsområden per tidskrift.</li>
+<li>Gränssnitt och handbok översatta till 17 språk.</li>
+</ul>
+<h2 id="11-integritet">11. Integritet</h2>
+<p>Tillägget fungerar helt offline: det läser endast den urklippstext du har kopierat och den lokala databasen som följer med paketet. Det ansluter inte till internet, skickar inga data och skriver inga filer.</p>
+<h2 id="12-licens">12. Licens</h2>
+<p>GPL v2 — samma licens som NVDA.</p>
+<h2 id="13-erkännanden">13. Erkännanden</h2>
+<ul>
+<li>Författare: Melhym Quemel — <a href="mailto:mpquemel@gmail.com">mpquemel@gmail.com</a></li>
+<li>Data: CAPES / Plataforma Sucupira.</li>
+</ul>
+
+    </main>
+</body>
+</html>

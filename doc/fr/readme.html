@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Qualis — Manuel de l'utilisateur</title>
+    <style>
+:root { --primary: #0056b3; --text: #222; --bg: #fafafa; --code-bg: #f0f0f0; }
+* { box-sizing: border-box; }
+body { font-family: sans-serif; line-height: 1.8; max-width: 860px; margin: 0 auto; padding: 20px; background: var(--bg); color: var(--text); }
+h1 { color: var(--primary); border-bottom: 3px solid var(--primary); padding-bottom: 8px; }
+h2 { color: var(--primary); margin-top: 34px; }
+h3 { color: #333; }
+a { color: var(--primary); }
+a:focus, a:hover { text-decoration: none; outline: 2px solid var(--primary); }
+code, kbd { background: var(--code-bg); padding: 2px 6px; border-radius: 4px; font-family: monospace; }
+kbd { border: 1px solid #ccc; box-shadow: 0 1px 0 #ccc; }
+pre { background: var(--code-bg); padding: 12px; border-radius: 4px; overflow-x: auto; }
+pre code { padding: 0; }
+ul, ol { margin: 10px 0; padding-left: 22px; }
+li { margin: 6px 0; }
+.note { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px; margin: 15px 0; border-radius: 4px; }
+.warning { background: #f8d7da; border-left: 4px solid #dc3545; padding: 12px; margin: 15px 0; border-radius: 4px; }
+.tip { background: #d1e7dd; border-left: 4px solid #198754; padding: 12px; margin: 15px 0; border-radius: 4px; }
+table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+th, td { border: 1px solid #ddd; padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: var(--primary); color: #fff; }
+tr:nth-child(even) { background: #f4f4f4; }
+.skip-link { position: absolute; top: -40px; left: 0; background: var(--primary); color: #fff; padding: 8px; text-decoration: none; }
+.skip-link:focus { top: 0; }
+nav ul { list-style: none; padding: 0; }
+nav li { margin: 4px 0; }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+    <header role="banner">
+        <h1>Academic Qualis — Manuel de l'utilisateur</h1>
+    </header>
+
+    <nav role="navigation" aria-label="Table des matières">
+        <h2>Sommaire</h2>
+        <ul>
+            <li><a href="#1-description">1. Description</a></li>
+            <li><a href="#2-configuration-requise">2. Configuration requise</a></li>
+            <li><a href="#3-installation">3. Installation</a></li>
+            <li><a href="#4-commandes-et-raccourcis-clavier">4. Commandes et raccourcis clavier</a></li>
+            <li><a href="#5-comment-lissn-est-lu">5. Comment l'ISSN est lu</a></li>
+            <li><a href="#6-utilisation-étape-par-étape">6. Utilisation étape par étape</a></li>
+            <li><a href="#7-conseils-pour-les-utilisateurs-aveugles-et-malvoyants">7. Conseils pour les utilisateurs aveugles et malvoyants</a></li>
+            <li><a href="#8-configuration">8. Configuration</a></li>
+            <li><a href="#9-dépannage">9. Dépannage</a></li>
+            <li><a href="#10-historique-des-versions">10. Historique des versions</a></li>
+            <li><a href="#11-confidentialité">11. Confidentialité</a></li>
+            <li><a href="#12-licence">12. Licence</a></li>
+            <li><a href="#13-crédits">13. Crédits</a></li>
+        </ul>
+    </nav>
+
+    <main id="main-content" role="main">
+
+<p><strong>Version 1.0.0</strong> · Auteur : <strong>Melhym Quemel</strong> — <a href="mailto:mpquemel@gmail.com">mpquemel@gmail.com</a> · <a href="https://github.com/mpquemel/academicqualis">Page du projet</a></p>
+<h2 id="1-description">1. Description</h2>
+<p><strong>Academic Qualis</strong> (<code>academicqualis</code>) est un module complémentaire pour NVDA qui consulte, d'un seul raccourci, la strate <strong>Qualis CAPES</strong> d'une revue scientifique à partir de son <strong>ISSN</strong> copié dans le presse-papiers.</p>
+<p>Avec un seul raccourci, vous pouvez :</p>
+<ul>
+<li>Entendre la strate la plus récente de la revue et la période d'évaluation (par exemple, <code>Qualis A4 (2021-2024), Arquivos Brasileiros de Oftalmologia</code>).</li>
+<li>Ouvrir un rapport d'historique comprenant toutes les périodes d'évaluation trouvées dans la base de données ainsi que tous les domaines d'évaluation de la revue.</li>
+<li>Travailler entièrement <strong>hors ligne</strong> : la base de données est intégrée au module complémentaire ; aucun accès réseau n'est effectué et aucune donnée n'est envoyée où que ce soit.</li>
+</ul>
+<p>Ce module complémentaire s'adresse aux chercheurs, étudiants, éditeurs et évaluateurs qui ont besoin de connaître la strate Qualis lors de la lecture d'un article, de la rédaction d'un texte ou de la comparaison de revues candidates.</p>
+<h2 id="2-configuration-requise">2. Configuration requise</h2>
+<ul>
+<li><strong>NVDA 2026.1 ou version ultérieure</strong> (Python 3.13, 64-bit).</li>
+<li><strong>Windows 10 ou version ultérieure</strong>.</li>
+<li><strong>Aucune connexion Internet requise</strong> — la base de données est locale et en lecture seule.</li>
+</ul>
+<h2 id="3-installation">3. Installation</h2>
+<ol>
+<li>Téléchargez le paquet <code>academicqualis-1.0.0.nvda-addon</code>.</li>
+<li>Ouvrez directement le fichier, ou allez dans <strong>Menu NVDA → Outils → Boutique de modules complémentaires → Installer depuis une source externe</strong> et sélectionnez le fichier téléchargé.</li>
+<li>Confirmez la demande d'installation et redémarrez NVDA lorsque cela vous est demandé.</li>
+<li>Appuyez sur <strong>NVDA+Shift+Q</strong> pour vérifier un ISSN.</li>
+</ol>
+<p>Pour le supprimer ultérieurement : <strong>Menu NVDA → Outils → Boutique de modules complémentaires → Modules complémentaires installés → Academic Qualis → Supprimer</strong>.</p>
+<h2 id="4-commandes-et-raccourcis-clavier">4. Commandes et raccourcis clavier</h2>
+<table>
+<thead>
+<tr>
+<th>Raccourci</th>
+<th>Catégorie</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>NVDA+Shift+Q</strong></td>
+<td>Academic Qualis</td>
+<td>Vérifie l'ISSN présent dans le presse-papiers. <strong>Appui simple :</strong> annonce la strate et la période les plus récentes. <strong>Double appui :</strong> ouvre le rapport d'historique Qualis Capes. <strong>Troisième appui ou plus :</strong> ignoré (aucune fenêtre supplémentaire).</td>
+</tr>
+</tbody>
+</table>
+<p>Vous pouvez personnaliser ce geste à tout moment dans <strong>Menu NVDA → Préférences → Gestes de commande → Academic Qualis</strong>.</p>
+<blockquote>
+<p><strong>Astuce.</strong> Le script est marqué comme « parler sur demande » : dans le mode de parole <em>sur demande</em> de NVDA (parole à la demande), appuyer sur <strong>NVDA+Shift+Q</strong> annonce tout de même le résultat, car la commande constitue une demande explicite de l'utilisateur.</p>
+</blockquote>
+<h2 id="5-comment-lissn-est-lu">5. Comment l'ISSN est lu</h2>
+<ol>
+<li>Copiez un texte contenant un ISSN — il n'est pas nécessaire que le texte ne contienne que l'ISSN. Par exemple, vous pouvez sélectionner la phrase complète <code>Publié dans Revista X, ISSN 0004-2749, vol. 13</code> et appuyer sur <strong>Ctrl+C</strong>.</li>
+<li>Appuyez sur <strong>NVDA+Shift+Q</strong>.</li>
+<li>Le module complémentaire extrait du texte le premier ISSN <strong>valide</strong> : il accepte les formats <code>1234-5678</code> (avec trait d'union) et <code>12345678</code> (sans trait d'union), sans tenir compte de la casse pour le chiffre de contrôle <code>X</code>.</li>
+<li>L'ISSN est validé à l'aide de son <strong>chiffre de contrôle</strong> (ISO 3297). Les nombres qui ne sont pas un véritable ISSN — un code postal, une date comme <code>20260708</code>, un numéro de téléphone — sont ignorés et la recherche se poursuit dans le texte.</li>
+<li>Ce n'est qu'après validation que la revue est recherchée dans la base de données intégrée.</li>
+</ol>
+<blockquote>
+<p><strong>Remarque.</strong> Si plusieurs ISSN apparaissent dans le texte copié, le premier qui est valide est utilisé. Pour un autre, copiez uniquement cet ISSN ou ajustez la sélection.</p>
+</blockquote>
+<h2 id="6-utilisation-étape-par-étape">6. Utilisation étape par étape</h2>
+<h3 id="61-appui-simple-strate-rapide">6.1 Appui simple — strate rapide</h3>
+<ol>
+<li>Copiez un ISSN, par exemple <code>0004-2749</code>.</li>
+<li>Appuyez une fois sur <strong>NVDA+Shift+Q</strong>.</li>
+<li>NVDA annonce : <code>Qualis A4 (2021-2024), Arquivos Brasileiros de Oftalmologia (Impresso)</code>.</li>
+</ol>
+<p>L'annonce inclut toujours la période d'évaluation, afin qu'une revue dont la dernière évaluation est antérieure au quadriennat en cours ne soit pas confondue avec une revue évaluée actuellement.</p>
+<h3 id="62-double-appui-rapport-dhistorique-complet">6.2 Double appui — rapport d'historique complet</h3>
+<ol>
+<li>Avec le même ISSN toujours dans le presse-papiers, appuyez de nouveau (rapidement) sur <strong>NVDA+Shift+Q</strong>.</li>
+<li>NVDA ouvre le rapport <strong>Historique Qualis Capes</strong> en mode navigation HTML, contenant :</li>
+</ol>
+<ul>
+<li>le <strong>titre de la revue</strong> ;</li>
+<li>l'<strong>ISSN</strong> ;</li>
+<li>les <strong>domaines d'évaluation</strong> — lorsqu'une revue relève de plusieurs domaines, ils sont tous répertoriés (jusqu'à 50 ; par exemple, <em>Arquivos Brasileiros de Oftalmologia</em> apparaît dans 20 domaines) ;</li>
+<li>l'<strong>historique des évaluations</strong>, à raison d'une ligne par période trouvée : <code>2010-2012: B1</code>, <code>2021-2024: A4</code>.</li>
+</ul>
+<ol start="3">
+<li>Parcourez le rapport avec les touches habituelles du mode navigation de NVDA : <strong>H</strong> pour les titres, <strong>K</strong> pour les liens, les flèches pour lire ligne par ligne. Le rapport comporte un bouton <strong>Fermer</strong> et un bouton <strong>Copier</strong> (pour copier le texte dans le presse-papiers).</li>
+<li>Appuyez sur <strong>Enter</strong> sur le bouton Fermer (ou sur <strong>Escape</strong>) pour revenir.</li>
+</ol>
+<h3 id="63-signification-des-périodes">6.3 Signification des périodes</h3>
+<p>La base de données intégrée couvre quatre périodes d'évaluation :</p>
+<table>
+<thead>
+<tr>
+<th>Période</th>
+<th>Couverture</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2010-2012</td>
+<td>Partielle (seule une partie des revues apparaît)</td>
+</tr>
+<tr>
+<td>2013-2016</td>
+<td>Partielle</td>
+</tr>
+<tr>
+<td>2017-2020</td>
+<td>Partielle</td>
+</tr>
+<tr>
+<td>2021-2024</td>
+<td>Évaluation complète (toutes les revues)</td>
+</tr>
+</tbody>
+</table>
+<p>Lorsque la revue n'a pas d'évaluation pour la période la plus récente, l'appui simple indique tout de même la dernière période trouvée, clairement datée — par exemple <code>Qualis B4 (2010-2012), ...</code>.</p>
+<blockquote>
+<p><strong>Astuce.</strong> Pour comparer deux revues, copiez le premier ISSN, appuyez sur <strong>NVDA+Shift+Q</strong>, puis copiez le second ISSN et appuyez de nouveau. Si le second appui suit trop rapidement le premier, le module complémentaire l'interprète comme un double appui et ouvre le rapport de la première revue ; copiez le nouvel ISSN (Ctrl+C) entre les deux appuis — cela réinitialise la séquence.</p>
+</blockquote>
+<h3 id="64-lecture-du-résultat-dans-dautres-situations">6.4 Lecture du résultat dans d'autres situations</h3>
+<table>
+<thead>
+<tr>
+<th>Ce qui se passe</th>
+<th>Ce que vous entendez</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Le presse-papiers ne contient aucun texte ou ne peut pas être lu</td>
+<td><code>Presse-papiers vide ou format invalide.</code></td>
+</tr>
+<tr>
+<td>Le texte ne contient aucun ISSN avec un chiffre de contrôle valide</td>
+<td><code>Aucun ISSN valide trouvé dans le presse-papiers.</code></td>
+</tr>
+<tr>
+<td>ISSN valide mais absent de la base de données</td>
+<td><code>ISSN 0000-0000 introuvable dans la base de données Qualis.</code></td>
+</tr>
+<tr>
+<td>Revue trouvée</td>
+<td><code>Qualis &lt;strate&gt; (&lt;période&gt;), &lt;titre&gt;</code></td>
+</tr>
+<tr>
+<td>L'index de la base de données ne peut pas être lu</td>
+<td><code>Échec de la lecture de la base de données.</code> (détails dans le journal de NVDA)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-conseils-pour-les-utilisateurs-aveugles-et-malvoyants">7. Conseils pour les utilisateurs aveugles et malvoyants</h2>
+<ul>
+<li>Le résultat est annoncé par la synthèse vocale de NVDA ; il fonctionne donc avec n'importe quel synthétiseur et à n'importe quel débit vocal.</li>
+<li>Le rapport du double appui est une fenêtre HTML navigable native de NVDA : il respecte vos paramètres NVDA (niveau de ponctuation, mode navigation, lecture des liens).</li>
+<li>Dans le rapport, le bouton <strong>Copier</strong> copie l'intégralité du texte afin que vous puissiez le coller dans un courriel, un rapport ou un tableur.</li>
+<li>Rien n'est enregistré : le module complémentaire ne conserve aucun historique de vos requêtes et n'écrit aucun fichier.</li>
+</ul>
+<h2 id="8-configuration">8. Configuration</h2>
+<p>Il n'y a pas de panneau de paramètres : le module complémentaire ne comporte aucune option à configurer. Le raccourci peut être modifié dans <strong>Menu NVDA → Préférences → Gestes de commande → Academic Qualis</strong>.</p>
+<h2 id="9-dépannage">9. Dépannage</h2>
+<ul>
+<li><strong>« Presse-papiers vide ou format invalide »</strong> — le presse-papiers ne contient pas de texte ou une autre application le verrouille. Copiez de nouveau l'ISSN et réessayez.</li>
+<li><strong>« Aucun ISSN valide trouvé dans le presse-papiers »</strong> — vérifiez que le texte copié contient bien un ISSN ; le chiffre de contrôle doit être exact (le dernier caractère, qui peut être <code>X</code>). Exemple d'ISSN valide : <code>0004-2749</code>.</li>
+<li><strong>« ISSN ... introuvable dans la base de données Qualis »</strong> — la revue n'est pas évaluée dans Qualis (ou son ISSN a changé). Vérifiez l'ISSN imprimé par la revue ou sur la page de la CAPES/Plataforma Sucupira.</li>
+<li><strong>« Échec de la lecture de la base de données »</strong> — le fichier de données du module complémentaire est endommagé ; réinstallez le module complémentaire. Les détails apparaissent dans le journal de NVDA (<strong>Menu NVDA → Outils → Afficher le journal</strong>).</li>
+<li><strong>Le module complémentaire ne dit rien</strong> — vérifiez le geste dans <strong>Gestes de commande</strong> et assurez-vous que le module complémentaire est activé dans <strong>Boutique de modules complémentaires → Modules complémentaires installés</strong>.</li>
+</ul>
+<h2 id="10-historique-des-versions">10. Historique des versions</h2>
+<h3 id="100">1.0.0</h3>
+<ul>
+<li>Version initiale.</li>
+<li>Requête Qualis Capes par ISSN, avec validation du chiffre de contrôle selon ISO 3297.</li>
+<li>Appui simple pour la strate la plus récente (avec la période d'évaluation), double appui pour le rapport d'historique complet.</li>
+<li>Base de données Qualis 2010-2024 intégrée (2021-2024 complète), avec la liste des domaines d'évaluation par revue.</li>
+<li>Interface et manuel traduits en 17 langues.</li>
+</ul>
+<h2 id="11-confidentialité">11. Confidentialité</h2>
+<p>Le module complémentaire fonctionne entièrement hors ligne : il lit uniquement le texte du presse-papiers que vous avez copié et la base de données locale fournie avec le paquet. Il ne se connecte pas à Internet, n'envoie aucune donnée et n'écrit aucun fichier.</p>
+<h2 id="12-licence">12. Licence</h2>
+<p>GPL v2 — même licence que NVDA.</p>
+<h2 id="13-crédits">13. Crédits</h2>
+<ul>
+<li>Auteur : Melhym Quemel — <a href="mailto:mpquemel@gmail.com">mpquemel@gmail.com</a></li>
+<li>Données : CAPES / Plataforma Sucupira.</li>
+</ul>
+
+    </main>
+</body>
+</html>

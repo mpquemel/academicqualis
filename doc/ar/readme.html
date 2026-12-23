@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Qualis — دليل المستخدم</title>
+    <style>
+:root { --primary: #0056b3; --text: #222; --bg: #fafafa; --code-bg: #f0f0f0; }
+* { box-sizing: border-box; }
+body { font-family: sans-serif; line-height: 1.8; max-width: 860px; margin: 0 auto; padding: 20px; background: var(--bg); color: var(--text); }
+h1 { color: var(--primary); border-bottom: 3px solid var(--primary); padding-bottom: 8px; }
+h2 { color: var(--primary); margin-top: 34px; }
+h3 { color: #333; }
+a { color: var(--primary); }
+a:focus, a:hover { text-decoration: none; outline: 2px solid var(--primary); }
+code, kbd { background: var(--code-bg); padding: 2px 6px; border-radius: 4px; font-family: monospace; }
+kbd { border: 1px solid #ccc; box-shadow: 0 1px 0 #ccc; }
+pre { background: var(--code-bg); padding: 12px; border-radius: 4px; overflow-x: auto; }
+pre code { padding: 0; }
+ul, ol { margin: 10px 0; padding-left: 22px; }
+li { margin: 6px 0; }
+.note { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px; margin: 15px 0; border-radius: 4px; }
+.warning { background: #f8d7da; border-left: 4px solid #dc3545; padding: 12px; margin: 15px 0; border-radius: 4px; }
+.tip { background: #d1e7dd; border-left: 4px solid #198754; padding: 12px; margin: 15px 0; border-radius: 4px; }
+table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+th, td { border: 1px solid #ddd; padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: var(--primary); color: #fff; }
+tr:nth-child(even) { background: #f4f4f4; }
+.skip-link { position: absolute; top: -40px; left: 0; background: var(--primary); color: #fff; padding: 8px; text-decoration: none; }
+.skip-link:focus { top: 0; }
+nav ul { list-style: none; padding: 0; }
+nav li { margin: 4px 0; }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">تخطَّ إلى المحتوى الرئيسي</a>
+
+    <header role="banner">
+        <h1>Academic Qualis — دليل المستخدم</h1>
+    </header>
+
+    <nav role="navigation" aria-label="جدول المحتويات">
+        <h2>جدول المحتويات</h2>
+        <ul>
+            <li><a href="#1-الوصف">1. الوصف</a></li>
+            <li><a href="#2-المتطلبات">2. المتطلبات</a></li>
+            <li><a href="#3-التثبيت">3. التثبيت</a></li>
+            <li><a href="#4-الأوامر-واختصارات-لوحة-المفاتيح">4. الأوامر واختصارات لوحة المفاتيح</a></li>
+            <li><a href="#5-كيف-تتم-قراءة-رقم-issn">5. كيف تتم قراءة رقم ISSN</a></li>
+            <li><a href="#6-الاستخدام-خطوة-بخطوة">6. الاستخدام خطوة بخطوة</a></li>
+            <li><a href="#7-نصائح-للمستخدمين-المكفوفين-وضعاف-البصر">7. نصائح للمستخدمين المكفوفين وضعاف البصر</a></li>
+            <li><a href="#8-الإعدادات">8. الإعدادات</a></li>
+            <li><a href="#9-استكشاف-الأخطاء-وإصلاحها">9. استكشاف الأخطاء وإصلاحها</a></li>
+            <li><a href="#10-سجل-الإصدارات">10. سجل الإصدارات</a></li>
+            <li><a href="#11-الخصوصية">11. الخصوصية</a></li>
+            <li><a href="#12-الترخيص">12. الترخيص</a></li>
+            <li><a href="#13-الشكر-والتقدير">13. الشكر والتقدير</a></li>
+        </ul>
+    </nav>
+
+    <main id="main-content" role="main">
+
+<p><strong>الإصدار 1.0.0</strong> · المؤلف: <strong>Melhym Quemel</strong> — <a href="mailto:mpquemel@gmail.com">mpquemel@gmail.com</a> · <a href="https://github.com/mpquemel/academicqualis">صفحة المشروع</a></p>
+<h2 id="1-الوصف">1. الوصف</h2>
+<p><strong>Academic Qualis</strong> (<code>academicqualis</code>) هي إضافة برمجية لبرنامج NVDA تتحقق، بضغطة مفتاح واحدة، من فئة <strong>Qualis CAPES</strong> لمجلة علمية انطلاقاً من رقم <strong>ISSN</strong> المنسوخ إلى الحافظة.</p>
+<p>باستخدام اختصار واحد يمكنك:</p>
+<ul>
+<li>سماع أحدث فئة للمجلة وفترة التقييم (على سبيل المثال: <code>Qualis A4 (2021-2024), Arquivos Brasileiros de Oftalmologia</code>).</li>
+<li>فتح تقرير سجل تاريخي يضم جميع فترات التقييم الموجودة في قاعدة البيانات وكافة مجالات تقييم المجلة.</li>
+<li>العمل <strong>دون اتصال بالإنترنت</strong> بالكامل: قاعدة البيانات مدمجة داخل الإضافة؛ لا يتم إجراء أي اتصال بالشبكة ولا يُرسَل أي شيء إلى أي جهة.</li>
+</ul>
+<p>الإضافة موجهة إلى الباحثين والطلاب والمحررين والمراجعين الذين يحتاجون إلى معرفة فئة Qualis أثناء قراءة مقال أو كتابة ورقة بحثية أو المقارنة بين المجلات المرشحة للنشر.</p>
+<h2 id="2-المتطلبات">2. المتطلبات</h2>
+<ul>
+<li><strong>NVDA 2026.1 أو أحدث</strong> (Python 3.13، 64-bit).</li>
+<li><strong>Windows 10 أو أحدث</strong>.</li>
+<li><strong>لا يتطلب اتصالاً بالإنترنت</strong> — قاعدة البيانات محلية وللقراءة فقط.</li>
+</ul>
+<h2 id="3-التثبيت">3. التثبيت</h2>
+<ol>
+<li>نزّل حزمة <code>academicqualis-1.0.0.nvda-addon</code>.</li>
+<li>افتح الملف مباشرة، أو انتقل إلى <strong>قائمة NVDA ← أدوات ← متجر الإضافات البرمجية ← التثبيت من مصدر خارجي</strong> واختر الملف الذي تم تنزيله.</li>
+<li>أكّد رسالة التثبيت وأعد تشغيل NVDA عندما يُطلب منك ذلك.</li>
+<li>اضغط <strong>NVDA+Shift+Q</strong> للتحقق من رقم ISSN.</li>
+</ol>
+<p>لإزالة الإضافة لاحقاً: <strong>قائمة NVDA ← أدوات ← متجر الإضافات البرمجية ← الإضافات المثبتة ← Academic Qualis ← إزالة</strong>.</p>
+<h2 id="4-الأوامر-واختصارات-لوحة-المفاتيح">4. الأوامر واختصارات لوحة المفاتيح</h2>
+<table>
+<thead>
+<tr>
+<th>الاختصار</th>
+<th>التصنيف</th>
+<th>الإجراء</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>NVDA+Shift+Q</strong></td>
+<td>Academic Qualis</td>
+<td>يتحقق من رقم ISSN الموجود في الحافظة. <strong>ضغطة واحدة:</strong> يعلن عن أحدث فئة وفترة تقييم. <strong>ضغطتان متتاليتان:</strong> يفتح تقرير السجل التاريخي لـ Qualis Capes. <strong>ثلاث ضغطات أو أكثر:</strong> يتم تجاهلها (دون فتح نافذة إضافية).</td>
+</tr>
+</tbody>
+</table>
+<p>يمكنك تخصيص هذا الاختصار في أي وقت من <strong>قائمة NVDA ← تفضيلات ← تخصيص اختصارات NVDA ← Academic Qualis</strong>.</p>
+<blockquote>
+<p><strong>نصيحة.</strong> الأمر البرمجي مُعلَّم بصفة «النطق عند الطلب»: في نمط النطق <em>عند الطلب</em> في NVDA (النطق بناءً على طلب)، يظل الضغط على <strong>NVDA+Shift+Q</strong> ينطق النتيجة لأن الأمر يمثل طلباً صريحاً من المستخدم.</p>
+</blockquote>
+<h2 id="5-كيف-تتم-قراءة-رقم-issn">5. كيف تتم قراءة رقم ISSN</h2>
+<ol>
+<li>انسخ نصاً يحتوي على رقم ISSN — لا يلزم أن يقتصر النص على رقم ISSN وحده. على سبيل المثال، يمكنك تحديد الجملة الكاملة <code>نُشر في Revista X, ISSN 0004-2749، المجلد 13</code> والضغط على <strong>Ctrl+C</strong>.</li>
+<li>اضغط <strong>NVDA+Shift+Q</strong>.</li>
+<li>تستخرج الإضافة أول رقم ISSN <strong>صالح</strong> من النص: فهي تقبل الصيغتين <code>1234-5678</code> (مع شرطة) و<code>12345678</code> (دون شرطة)، دون حساسية لحالة الأحرف بالنسبة لرقم التحقق <code>X</code>.</li>
+<li>يتم التحقق من صحة رقم ISSN عبر <strong>رقم التحقق</strong> الخاص به (ISO 3297). الأرقام التي ليست رقم ISSN حقيقياً — مثل الرمز البريدي، أو تاريخ مثل <code>20260708</code>، أو رقم هاتف — يتم تجاهلها ويستمر البحث في بقية النص.</li>
+<li>بعد التحقق من الصحة فقط يتم البحث عن المجلة في قاعدة البيانات المدمجة.</li>
+</ol>
+<blockquote>
+<p><strong>ملاحظة.</strong> إذا وردت عدة أرقام ISSN في النص المنسوخ، يُستخدَم أول رقم صالح منها. لفحص رقم آخر، انسخ ذلك الرقم فقط أو عدّل التحديد.</p>
+</blockquote>
+<h2 id="6-الاستخدام-خطوة-بخطوة">6. الاستخدام خطوة بخطوة</h2>
+<h3 id="61-الضغطة-الواحدة-الفئة-السريعة">6.1 الضغطة الواحدة — الفئة السريعة</h3>
+<ol>
+<li>انسخ رقم ISSN، على سبيل المثال <code>0004-2749</code>.</li>
+<li>اضغط <strong>NVDA+Shift+Q</strong> مرة واحدة.</li>
+<li>يعلن NVDA: <code>Qualis A4 (2021-2024), Arquivos Brasileiros de Oftalmologia (Impresso)</code>.</li>
+</ol>
+<p>يتضمن الإعلان دائماً فترة التقييم، حتى لا يُخلط بين مجلة يعود آخر تقييم لها إلى فترة أقدم من الدورة الرباعية الحالية وبين مجلة مُقيَّمة حالياً.</p>
+<h3 id="62-الضغطتان-المتتاليتان-تقرير-السجل-التاريخي-الكامل">6.2 الضغطتان المتتاليتان — تقرير السجل التاريخي الكامل</h3>
+<ol>
+<li>مع بقاء رقم ISSN نفسه في الحافظة، اضغط <strong>NVDA+Shift+Q</strong> مرة أخرى (بسرعة).</li>
+<li>يفتح NVDA تقرير <strong>السجل التاريخي لـ Qualis Capes</strong> في نمط التصفح HTML، متضمناً:</li>
+</ol>
+<ul>
+<li><strong>عنوان المجلة</strong>؛</li>
+<li><strong>رقم ISSN</strong>؛</li>
+<li><strong>مجالات التقييم</strong> — عندما تنتمي المجلة إلى أكثر من مجال، يتم سردها جميعاً (حتى 50 مجالاً؛ على سبيل المثال تظهر <em>Arquivos Brasileiros de Oftalmologia</em> في 20 مجالاً)؛</li>
+<li><strong>سجل التقييمات</strong>، بواقع سطر واحد لكل فترة موجودة: <code>2010-2012: B1</code>، <code>2021-2024: A4</code>.</li>
+</ul>
+<ol start="3">
+<li>تنقّل داخل التقرير باستخدام مفاتيح نمط التصفح المعتادة في NVDA: المفتاح <strong>H</strong> للعناوين، والمفتاح <strong>K</strong> للروابط، ومفاتيح الأسهم للقراءة سطراً بسطر. يحتوي التقرير على زر <strong>إغلاق</strong> وزر <strong>نسخ</strong> (لنسخ النص إلى الحافظة).</li>
+<li>اضغط <strong>Enter</strong> على زر إغلاق (أو المفتاح <strong>Escape</strong>) للعودة.</li>
+</ol>
+<h3 id="63-معنى-الفترات-الزمنية">6.3 معنى الفترات الزمنية</h3>
+<p>تغطي قاعدة البيانات المدمجة أربع فترات تقييم:</p>
+<table>
+<thead>
+<tr>
+<th>الفترة</th>
+<th>التغطية</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2010-2012</td>
+<td>جزئية (يظهر جزء فقط من المجلات)</td>
+</tr>
+<tr>
+<td>2013-2016</td>
+<td>جزئية</td>
+</tr>
+<tr>
+<td>2017-2020</td>
+<td>جزئية</td>
+</tr>
+<tr>
+<td>2021-2024</td>
+<td>تقييم كامل (جميع المجلات)</td>
+</tr>
+</tbody>
+</table>
+<p>عندما لا يكون للمجلة تقييم في الفترة الأحدث، تظل الضغطة الواحدة تعرض آخر فترة موجودة مع توضيح تاريخها بدقة — على سبيل المثال <code>Qualis B4 (2010-2012), ...</code>.</p>
+<blockquote>
+<p><strong>نصيحة.</strong> للمقارنة بين مجلتين، انسخ رقم ISSN الأول ثم اضغط <strong>NVDA+Shift+Q</strong>، وبعدها انسخ رقم ISSN الثاني واضغط مرة أخرى. إذا كانت الضغطة الثانية سريعة جداً بعد الأولى، فستفهمها الإضافة كضغطة مزدوجة وتفتح تقرير المجلة الأولى؛ لذا احرص على نسخ رقم ISSN الجديد (Ctrl+C) بين الضغطتين — فهذا يعيد تعيين التسلسل.</p>
+</blockquote>
+<h3 id="64-قراءة-النتيجة-في-حالات-أخرى">6.4 قراءة النتيجة في حالات أخرى</h3>
+<table>
+<thead>
+<tr>
+<th>ما يحدث</th>
+<th>ما تسمعه</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>الحافظة لا تحتوي على نص أو تعذرت قراءتها</td>
+<td><code>الحافظة فارغة أو التنسيق غير صالح.</code></td>
+</tr>
+<tr>
+<td>النص لا يحتوي على رقم ISSN برقم تحقق صالح</td>
+<td><code>لم يتم العثور على رقم ISSN صالح في الحافظة.</code></td>
+</tr>
+<tr>
+<td>رقم ISSN صالح لكنه غير موجود في قاعدة البيانات</td>
+<td><code>رقم ISSN 0000-0000 غير موجود في قاعدة بيانات Qualis.</code></td>
+</tr>
+<tr>
+<td>تم العثور على المجلة</td>
+<td><code>Qualis &lt;الفئة&gt; (&lt;الفترة&gt;), &lt;العنوان&gt;</code></td>
+</tr>
+<tr>
+<td>تعذرت قراءة فهرس قاعدة البيانات</td>
+<td><code>فشلت قراءة قاعدة البيانات.</code> (التفاصيل في سجل NVDA)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-نصائح-للمستخدمين-المكفوفين-وضعاف-البصر">7. نصائح للمستخدمين المكفوفين وضعاف البصر</h2>
+<ul>
+<li>يتم الإعلان عن النتيجة عبر النطق في NVDA، لذا تعمل الإضافة مع أي آلة نطق وبأي سرعة قراءة.</li>
+<li>تقرير الضغطتين المتتاليتين هو نافذة HTML أصلية قابلة للتصفح في NVDA: فهي تحترم إعدادات NVDA الخاصة بك (مستوى علامات الترقيم، نمط التصفح، قراءة الروابط).</li>
+<li>في التقرير، يقوم زر <strong>نسخ</strong> بنسخ النص بالكامل بحيث يمكنك لصقه في رسالة بريد إلكتروني أو تقرير أو جدول بيانات.</li>
+<li>لا يتم تخزين أي شيء: لا تحتفظ الإضافة بسجل لاستعلاماتك ولا تكتب أي ملف.</li>
+</ul>
+<h2 id="8-الإعدادات">8. الإعدادات</h2>
+<p>لا توجد لوحة إعدادات: فالإضافة لا تتضمن خيارات للتكوين. يمكن تغيير الاختصار من <strong>قائمة NVDA ← تفضيلات ← تخصيص اختصارات NVDA ← Academic Qualis</strong>.</p>
+<h2 id="9-استكشاف-الأخطاء-وإصلاحها">9. استكشاف الأخطاء وإصلاحها</h2>
+<ul>
+<li><strong>«الحافظة فارغة أو التنسيق غير صالح»</strong> — الحافظة لا تحتوي على نص أو أن تطبيقاً آخر يحجزها. انسخ رقم ISSN مرة أخرى وأعد المحاولة.</li>
+<li><strong>«لم يتم العثور على رقم ISSN صالح في الحافظة»</strong> — تحقق من أن النص المنسوخ يتضمن رقم ISSN؛ يجب أن يكون رقم التحقق صحيحاً (الرقم الأخير، وقد يكون الحرف <code>X</code>). مثال على رقم ISSN صالح: <code>0004-2749</code>.</li>
+<li><strong>«رقم ISSN ... غير موجود في قاعدة بيانات Qualis»</strong> — المجلة غير مُقيَّمة في Qualis (أو تغيّر رقم ISSN الخاص بها). تحقق من رقم ISSN المطبوع في المجلة أو في صفحة CAPES/Plataforma Sucupira.</li>
+<li><strong>«فشلت قراءة قاعدة البيانات»</strong> — ملف بيانات الإضافة تالف؛ أعد تثبيت الإضافة. تظهر التفاصيل في سجل NVDA (<strong>قائمة NVDA ← أدوات ← عرض ملف السجل</strong>).</li>
+<li><strong>الإضافة لا تنطق شيئاً</strong> — تأكد من الاختصار في <strong>تخصيص اختصارات NVDA</strong> وتأكد من تفعيل الإضافة في <strong>متجر الإضافات البرمجية ← الإضافات المثبتة</strong>.</li>
+</ul>
+<h2 id="10-سجل-الإصدارات">10. سجل الإصدارات</h2>
+<h3 id="100">1.0.0</h3>
+<ul>
+<li>الإصدار الأولي.</li>
+<li>الاستعلام عن Qualis Capes عبر رقم ISSN، مع التحقق من صحة رقم التحقق وفق معيار ISO 3297.</li>
+<li>ضغطة واحدة لعرض أحدث فئة (مع فترة التقييم)، وضغطتان متتاليتان لعرض تقرير السجل التاريخي الكامل.</li>
+<li>قاعدة بيانات Qualis 2010-2024 مدمجة (فترة 2021-2024 كاملة)، مع قائمة مجالات التقييم لكل مجلة.</li>
+<li>ترجمة الواجهة ودليل المستخدم إلى 17 لغة.</li>
+</ul>
+<h2 id="11-الخصوصية">11. الخصوصية</h2>
+<p>تعمل الإضافة دون اتصال بالإنترنت بالكامل: فهي لا تقرأ سوى النص الذي نسخته إلى الحافظة وقاعدة البيانات المحلية المرفقة مع الحزمة. لا تتصل بالإنترنت ولا ترسل أي بيانات ولا تكتب أي ملفات.</p>
+<h2 id="12-الترخيص">12. الترخيص</h2>
+<p>GPL v2 — نفس ترخيص NVDA.</p>
+<h2 id="13-الشكر-والتقدير">13. الشكر والتقدير</h2>
+<ul>
+<li>المؤلف: Melhym Quemel — <a href="mailto:mpquemel@gmail.com">mpquemel@gmail.com</a></li>
+<li>البيانات: CAPES / Plataforma Sucupira.</li>
+</ul>
+
+    </main>
+</body>
+</html>

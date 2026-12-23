@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Qualis — Gebruikershandleiding</title>
+    <style>
+:root { --primary: #0056b3; --text: #222; --bg: #fafafa; --code-bg: #f0f0f0; }
+* { box-sizing: border-box; }
+body { font-family: sans-serif; line-height: 1.8; max-width: 860px; margin: 0 auto; padding: 20px; background: var(--bg); color: var(--text); }
+h1 { color: var(--primary); border-bottom: 3px solid var(--primary); padding-bottom: 8px; }
+h2 { color: var(--primary); margin-top: 34px; }
+h3 { color: #333; }
+a { color: var(--primary); }
+a:focus, a:hover { text-decoration: none; outline: 2px solid var(--primary); }
+code, kbd { background: var(--code-bg); padding: 2px 6px; border-radius: 4px; font-family: monospace; }
+kbd { border: 1px solid #ccc; box-shadow: 0 1px 0 #ccc; }
+pre { background: var(--code-bg); padding: 12px; border-radius: 4px; overflow-x: auto; }
+pre code { padding: 0; }
+ul, ol { margin: 10px 0; padding-left: 22px; }
+li { margin: 6px 0; }
+.note { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px; margin: 15px 0; border-radius: 4px; }
+.warning { background: #f8d7da; border-left: 4px solid #dc3545; padding: 12px; margin: 15px 0; border-radius: 4px; }
+.tip { background: #d1e7dd; border-left: 4px solid #198754; padding: 12px; margin: 15px 0; border-radius: 4px; }
+table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+th, td { border: 1px solid #ddd; padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: var(--primary); color: #fff; }
+tr:nth-child(even) { background: #f4f4f4; }
+.skip-link { position: absolute; top: -40px; left: 0; background: var(--primary); color: #fff; padding: 8px; text-decoration: none; }
+.skip-link:focus { top: 0; }
+nav ul { list-style: none; padding: 0; }
+nav li { margin: 4px 0; }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Naar de hoofdinhoud</a>
+
+    <header role="banner">
+        <h1>Academic Qualis — Gebruikershandleiding</h1>
+    </header>
+
+    <nav role="navigation" aria-label="Inhoudsopgave">
+        <h2>Inhoudsopgave</h2>
+        <ul>
+            <li><a href="#1-beschrijving">1. Beschrijving</a></li>
+            <li><a href="#2-vereisten">2. Vereisten</a></li>
+            <li><a href="#3-installatie">3. Installatie</a></li>
+            <li><a href="#4-opdrachten-en-sneltoetsen">4. Opdrachten en sneltoetsen</a></li>
+            <li><a href="#5-hoe-het-issn-wordt-gelezen">5. Hoe het ISSN wordt gelezen</a></li>
+            <li><a href="#6-stapsgewijs-gebruik">6. Stapsgewijs gebruik</a></li>
+            <li><a href="#7-tips-voor-blinde-en-slechtziende-gebruikers">7. Tips voor blinde en slechtziende gebruikers</a></li>
+            <li><a href="#8-configuratie">8. Configuratie</a></li>
+            <li><a href="#9-probleemoplossing">9. Probleemoplossing</a></li>
+            <li><a href="#10-versiegeschiedenis">10. Versiegeschiedenis</a></li>
+            <li><a href="#11-privacy">11. Privacy</a></li>
+            <li><a href="#12-licentie">12. Licentie</a></li>
+            <li><a href="#13-credits">13. Credits</a></li>
+        </ul>
+    </nav>
+
+    <main id="main-content" role="main">
+
+<p><strong>Versie 1.0.0</strong> · Auteur: <strong>Melhym Quemel</strong> — <a href="mailto:mpquemel@gmail.com">mpquemel@gmail.com</a> · <a href="https://github.com/mpquemel/academicqualis">Projectpagina</a></p>
+<h2 id="1-beschrijving">1. Beschrijving</h2>
+<p><strong>Academic Qualis</strong> (<code>academicqualis</code>) is een NVDA-add-on die met één sneltoets het <strong>Qualis CAPES</strong>-stratum van een wetenschappelijk tijdschrift opzoekt op basis van het <strong>ISSN</strong> dat naar het klembord is gekopieerd.</p>
+<p>Met één enkele sneltoets kunt u:</p>
+<ul>
+<li>Het meest recente stratum van het tijdschrift en de beoordelingsperiode horen (bijvoorbeeld <code>Qualis A4 (2021-2024), Arquivos Brasileiros de Oftalmologia</code>).</li>
+<li>Een geschiedenisrapport openen met alle beoordelingsperioden die in de database zijn gevonden en alle beoordelingsgebieden van het tijdschrift.</li>
+<li>Volledig <strong>offline</strong> werken: de database is ingebouwd in de add-on; er wordt geen netwerkverbinding gemaakt en er wordt niets verzonden.</li>
+</ul>
+<p>De add-on is bedoeld voor onderzoekers, studenten, redacteuren en referenten die het Qualis-stratum moeten weten tijdens het lezen van een artikel, het schrijven van een publicatie of het vergelijken van mogelijke tijdschriften.</p>
+<h2 id="2-vereisten">2. Vereisten</h2>
+<ul>
+<li><strong>NVDA 2026.1 of nieuwer</strong> (Python 3.13, 64-bit).</li>
+<li><strong>Windows 10 of nieuwer</strong>.</li>
+<li><strong>Geen internetverbinding vereist</strong> — de database is lokaal en alleen-lezen.</li>
+</ul>
+<h2 id="3-installatie">3. Installatie</h2>
+<ol>
+<li>Download het pakket <code>academicqualis-1.0.0.nvda-addon</code>.</li>
+<li>Open het bestand rechtstreeks, of ga naar <strong>NVDA-menu → Extra → Add-on store → Installeren vanuit externe bron</strong> en selecteer het gedownloade bestand.</li>
+<li>Bevestig de installatievraag en herstart NVDA wanneer daarom wordt gevraagd.</li>
+<li>Druk op <strong>NVDA+Shift+Q</strong> om een ISSN te controleren.</li>
+</ol>
+<p>Om de add-on later te verwijderen: <strong>NVDA-menu → Extra → Add-on store → Geïnstalleerde add-ons → Academic Qualis → Verwijderen</strong>.</p>
+<h2 id="4-opdrachten-en-sneltoetsen">4. Opdrachten en sneltoetsen</h2>
+<table>
+<thead>
+<tr>
+<th>Sneltoets</th>
+<th>Categorie</th>
+<th>Actie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>NVDA+Shift+Q</strong></td>
+<td>Academic Qualis</td>
+<td>Controleert het ISSN op het klembord. <strong>Eenmaal drukken:</strong> spreekt het meest recente stratum en de periode uit. <strong>Tweemaal drukken:</strong> opent het Qualis Capes-geschiedenisrapport. <strong>Derde keer drukken of vaker:</strong> genegeerd (geen extra venster).</td>
+</tr>
+</tbody>
+</table>
+<p>U kunt deze invoerhandeling op elk moment aanpassen via <strong>NVDA-menu → Voorkeuren → Invoerhandelingen → Academic Qualis</strong>.</p>
+<blockquote>
+<p><strong>Tip.</strong> Het script is gemarkeerd als &quot;spreken op aanvraag&quot;: in de NVDA-spraakmodus <em>op aanvraag</em> (spraak alleen op verzoek) spreekt het indrukken van <strong>NVDA+Shift+Q</strong> toch het resultaat uit, omdat de opdracht een expliciet verzoek van de gebruiker is.</p>
+</blockquote>
+<h2 id="5-hoe-het-issn-wordt-gelezen">5. Hoe het ISSN wordt gelezen</h2>
+<ol>
+<li>Kopieer tekst die een ISSN bevat — het hoeft niet alleen het ISSN te zijn. U kunt bijvoorbeeld de hele zin <code>Gepubliceerd in Revista X, ISSN 0004-2749, jrg. 13</code> selecteren en op <strong>Ctrl+C</strong> drukken.</li>
+<li>Druk op <strong>NVDA+Shift+Q</strong>.</li>
+<li>De add-on haalt het eerste <strong>geldige</strong> ISSN uit de tekst: de indelingen <code>1234-5678</code> (met koppelteken) en <code>12345678</code> (zonder koppelteken) worden geaccepteerd, niet hoofdlettergevoelig voor het controlecijfer <code>X</code>.</li>
+<li>Het ISSN wordt gevalideerd met het <strong>controlecijfer</strong> (ISO 3297). Getallen die geen echt ISSN zijn — een postcode, een datum zoals <code>20260708</code>, een telefoonnummer — worden genegeerd en het zoeken gaat verder in de tekst.</li>
+<li>Pas na validatie wordt het tijdschrift opgezocht in de ingebouwde database.</li>
+</ol>
+<blockquote>
+<p><strong>Opmerking.</strong> Als er meerdere ISSN's in de gekopieerde tekst staan, wordt het eerste geldige gebruikt. Voor een ander ISSN kopieert u alleen dat ISSN of past u de selectie aan.</p>
+</blockquote>
+<h2 id="6-stapsgewijs-gebruik">6. Stapsgewijs gebruik</h2>
+<h3 id="61-eenmaal-drukken-snel-stratum">6.1 Eenmaal drukken — snel stratum</h3>
+<ol>
+<li>Kopieer een ISSN, bijvoorbeeld <code>0004-2749</code>.</li>
+<li>Druk eenmaal op <strong>NVDA+Shift+Q</strong>.</li>
+<li>NVDA spreekt uit: <code>Qualis A4 (2021-2024), Arquivos Brasileiros de Oftalmologia (Impresso)</code>.</li>
+</ol>
+<p>De melding bevat altijd de beoordelingsperiode, zodat een tijdschrift waarvan de laatste beoordeling ouder is dan de huidige vierjarige periode niet wordt verward met een actueel beoordeeld tijdschrift.</p>
+<h3 id="62-tweemaal-drukken-volledig-geschiedenisrapport">6.2 Tweemaal drukken — volledig geschiedenisrapport</h3>
+<ol>
+<li>Terwijl hetzelfde ISSN nog op het klembord staat, drukt u opnieuw (snel) op <strong>NVDA+Shift+Q</strong>.</li>
+<li>NVDA opent het rapport <strong>Qualis Capes-geschiedenis</strong> in HTML-bladermodus, met:</li>
+</ol>
+<ul>
+<li>de <strong>titel van het tijdschrift</strong>;</li>
+<li>het <strong>ISSN</strong>;</li>
+<li>de <strong>beoordelingsgebieden</strong> — wanneer het tijdschrift meer dan één gebied heeft, worden ze allemaal vermeld (tot 50; bijv. <em>Arquivos Brasileiros de Oftalmologia</em> komt voor in 20 gebieden);</li>
+<li>de <strong>beoordelingsgeschiedenis</strong>, één regel per gevonden periode: <code>2010-2012: B1</code>, <code>2021-2024: A4</code>.</li>
+</ul>
+<ol start="3">
+<li>Navigeer door het rapport met de gebruikelijke toetsen van de NVDA-bladermodus: <strong>H</strong> voor koppen, <strong>K</strong> voor koppelingen, pijltjestoetsen om regel voor regel te lezen. Het rapport heeft een knop <strong>Sluiten</strong> en een knop <strong>Kopiëren</strong> (om de tekst naar het klembord te kopiëren).</li>
+<li>Druk op <strong>Enter</strong> op de knop Sluiten (of op <strong>Escape</strong>) om terug te keren.</li>
+</ol>
+<h3 id="63-wat-de-perioden-betekenen">6.3 Wat de perioden betekenen</h3>
+<p>De ingebouwde database omvat vier beoordelingsperioden:</p>
+<table>
+<thead>
+<tr>
+<th>Periode</th>
+<th>Dekking</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2010-2012</td>
+<td>Gedeeltelijk (slechts een deel van de tijdschriften is opgenomen)</td>
+</tr>
+<tr>
+<td>2013-2016</td>
+<td>Gedeeltelijk</td>
+</tr>
+<tr>
+<td>2017-2020</td>
+<td>Gedeeltelijk</td>
+</tr>
+<tr>
+<td>2021-2024</td>
+<td>Volledige beoordeling (alle tijdschriften)</td>
+</tr>
+</tbody>
+</table>
+<p>Wanneer het tijdschrift geen beoordeling heeft in de meest recente periode, toont eenmaal drukken toch de laatst gevonden periode, duidelijk gedateerd — bijvoorbeeld <code>Qualis B4 (2010-2012), ...</code>.</p>
+<blockquote>
+<p><strong>Tip.</strong> Om twee tijdschriften te vergelijken kopieert u het eerste ISSN, drukt u op <strong>NVDA+Shift+Q</strong>, kopieert u daarna het tweede ISSN en drukt u opnieuw. Als u de tweede keer te snel na de eerste keer drukt, vat de add-on dit op als tweemaal drukken en opent het rapport van het eerste tijdschrift; kopieer het nieuwe ISSN (Ctrl+C) tussen beide keren drukken — dat reset de reeks.</p>
+</blockquote>
+<h3 id="64-het-resultaat-lezen-in-andere-situaties">6.4 Het resultaat lezen in andere situaties</h3>
+<table>
+<thead>
+<tr>
+<th>Wat er gebeurt</th>
+<th>Wat u hoort</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Klembord bevat geen tekst of kan niet worden gelezen</td>
+<td><code>Klembord leeg of ongeldige indeling.</code></td>
+</tr>
+<tr>
+<td>Tekst bevat geen ISSN met een geldig controlecijfer</td>
+<td><code>Geen geldig ISSN gevonden op het klembord.</code></td>
+</tr>
+<tr>
+<td>Geldig ISSN, maar niet aanwezig in de database</td>
+<td><code>ISSN 0000-0000 niet gevonden in de Qualis-database.</code></td>
+</tr>
+<tr>
+<td>Tijdschrift gevonden</td>
+<td><code>Qualis &lt;stratum&gt; (&lt;periode&gt;), &lt;titel&gt;</code></td>
+</tr>
+<tr>
+<td>Database-index kan niet worden gelezen</td>
+<td><code>Kan de database niet lezen.</code> (details in het NVDA-logboek)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-tips-voor-blinde-en-slechtziende-gebruikers">7. Tips voor blinde en slechtziende gebruikers</h2>
+<ul>
+<li>Het resultaat wordt uitgesproken via de spraakuitvoer van NVDA, en werkt dus met elke synthesizer en op elke spraaksnelheid.</li>
+<li>Het rapport bij tweemaal drukken is een systeemeigen, bladerbaar HTML-venster van NVDA: het respecteert uw NVDA-instellingen (leestekenniveau, bladermodus, voorlezen van koppelingen).</li>
+<li>In het rapport kopieert de knop <strong>Kopiëren</strong> de volledige tekst, zodat u deze in een e-mail, een rapport of een spreadsheet kunt plakken.</li>
+<li>Er wordt niets opgeslagen: de add-on houdt geen geschiedenis van uw opzoekopdrachten bij en schrijft geen enkel bestand weg.</li>
+</ul>
+<h2 id="8-configuratie">8. Configuratie</h2>
+<p>Er is geen instellingenpaneel: de add-on heeft geen opties om te configureren. De sneltoets kan worden gewijzigd via <strong>NVDA-menu → Voorkeuren → Invoerhandelingen → Academic Qualis</strong>.</p>
+<h2 id="9-probleemoplossing">9. Probleemoplossing</h2>
+<ul>
+<li><strong>&quot;Klembord leeg of ongeldige indeling&quot;</strong> — het klembord bevat geen tekst of een andere toepassing houdt het bezet. Kopieer het ISSN opnieuw en probeer het nog eens.</li>
+<li><strong>&quot;Geen geldig ISSN gevonden op het klembord&quot;</strong> — controleer of de gekopieerde tekst een ISSN bevat; het controlecijfer moet juist zijn (het laatste cijfer, dat ook <code>X</code> kan zijn). Voorbeeld van een geldig ISSN: <code>0004-2749</code>.</li>
+<li><strong>&quot;ISSN ... niet gevonden in de Qualis-database&quot;</strong> — het tijdschrift is niet beoordeeld in Qualis (of het ISSN is gewijzigd). Controleer het ISSN dat door het tijdschrift is afgedrukt of op de pagina van CAPES/Plataforma Sucupira.</li>
+<li><strong>&quot;Kan de database niet lezen&quot;</strong> — het gegevensbestand van de add-on is beschadigd; installeer de add-on opnieuw. Details verschijnen in het NVDA-logboek (<strong>NVDA-menu → Extra → Logboek bekijken</strong>).</li>
+<li><strong>De add-on zegt niets</strong> — controleer de invoerhandeling onder <strong>Invoerhandelingen</strong> en controleer of de add-on is ingeschakeld onder <strong>Add-on store → Geïnstalleerde add-ons</strong>.</li>
+</ul>
+<h2 id="10-versiegeschiedenis">10. Versiegeschiedenis</h2>
+<h3 id="100">1.0.0</h3>
+<ul>
+<li>Eerste uitgave.</li>
+<li>Qualis Capes-opzoekfunctie op basis van ISSN, met controlecijfervalidatie volgens ISO 3297.</li>
+<li>Eenmaal drukken voor het meest recente stratum (met beoordelingsperiode), tweemaal drukken voor het volledige geschiedenisrapport.</li>
+<li>Ingebouwde Qualis 2010-2024-database (2021-2024 volledig), met de lijst van beoordelingsgebieden per tijdschrift.</li>
+<li>Interface en handleiding vertaald in 17 talen.</li>
+</ul>
+<h2 id="11-privacy">11. Privacy</h2>
+<p>De add-on werkt volledig offline: deze leest alleen de klembordtekst die u hebt gekopieerd en de lokale database die met het pakket wordt meegeleverd. De add-on maakt geen verbinding met het internet, verzendt geen gegevens en schrijft geen bestanden weg.</p>
+<h2 id="12-licentie">12. Licentie</h2>
+<p>GPL v2 — dezelfde licentie als NVDA.</p>
+<h2 id="13-credits">13. Credits</h2>
+<ul>
+<li>Auteur: Melhym Quemel — <a href="mailto:mpquemel@gmail.com">mpquemel@gmail.com</a></li>
+<li>Gegevens: CAPES / Plataforma Sucupira.</li>
+</ul>
+
+    </main>
+</body>
+</html>
