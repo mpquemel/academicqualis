@@ -1,0 +1,79 @@
+# Academic Qualis Capes add-on for NVDA
+msgid ""
+msgstr ""
+"Project-Id-Version: academicqualis 1.0.0\n"
+"Report-Msgid-Bugs-To: mpquemel@gmail.com\n"
+"POT-Creation-Date: 2026-12-23 00:00+0000\n"
+"PO-Revision-Date: 2026-12-23 00:00+0000\n"
+"Last-Translator: Melhym Quemel <mpquemel@gmail.com>\n"
+"Language: ja\n"
+"Language-Team: ja <ja@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.17.0\n"
+
+#: globalPlugins/academicqualis/__init__.py:53
+#: globalPlugins/academicqualis/__init__.py:56
+#: globalPlugins/academicqualis/__init__.py:58
+#: globalPlugins/academicqualis/__init__.py:72
+#: globalPlugins/academicqualis/__init__.py:74
+#: globalPlugins/academicqualis/__init__.py:78
+msgid "Not informed"
+msgstr "情報なし"
+
+#: globalPlugins/academicqualis/__init__.py:63
+msgid "Qualis Capes history"
+msgstr "Qualis Capes 履歴"
+
+#: globalPlugins/academicqualis/__init__.py:28
+msgid "Checks the Qualis CAPES stratum of the ISSN in the clipboard"
+msgstr "クリップボード内の ISSN の Qualis CAPES 階層を確認します"
+
+#: globalPlugins/academicqualis/__init__.py:29
+msgid "Academic Qualis"
+msgstr "Academic Qualis"
+
+#: globalPlugins/academicqualis/__init__.py:38
+msgid "Clipboard empty or invalid format."
+msgstr "クリップボードが空か、形式が無効です。"
+
+#: globalPlugins/academicqualis/__init__.py:82
+msgid "Qualis Capes historical report"
+msgstr "Qualis Capes 履歴レポート"
+
+#: globalPlugins/academicqualis/__init__.py:83
+msgid "Journal"
+msgstr "学術誌"
+
+#: globalPlugins/academicqualis/__init__.py:84
+msgid "ISSN"
+msgstr "ISSN"
+
+#: globalPlugins/academicqualis/__init__.py:85
+msgid "Areas"
+msgstr "分野"
+
+#: globalPlugins/academicqualis/__init__.py:86
+msgid "Evaluation history"
+msgstr "評価履歴"
+
+#: globalPlugins/academicqualis/__init__.py:57
+#, python-brace-format
+msgid "Qualis {estrato} ({periodo}), {titulo}"
+msgstr "Qualis {estrato} ({periodo})、{titulo}"
+
+#: globalPlugins/academicqualis/db_manager.py:39
+msgid "Failed to read the database."
+msgstr "データベースの読み込みに失敗しました。"
+
+#: globalPlugins/academicqualis/service.py:48
+msgid "No valid ISSN found in the clipboard."
+msgstr "クリップボードに有効な ISSN が見つかりません。"
+
+#: globalPlugins/academicqualis/service.py:55
+#, python-brace-format
+msgid "ISSN {issn} not found in the Qualis database."
+msgstr "ISSN {issn} は Qualis データベースに見つかりませんでした。"
+

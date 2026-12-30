@@ -1,0 +1,50 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: academicqualis 1.0.0\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Not informed"
+msgstr "Not informed"
+
+msgid "Qualis Capes history"
+msgstr "Qualis Capes history"
+
+msgid "Checks the Qualis CAPES stratum of the ISSN in the clipboard"
+msgstr "Checks the Qualis CAPES stratum of the ISSN in the clipboard"
+
+msgid "Academic Qualis"
+msgstr "Academic Qualis"
+
+msgid "Clipboard empty or invalid format."
+msgstr "Clipboard empty or invalid format."
+
+msgid "Qualis Capes historical report"
+msgstr "Qualis Capes historical report"
+
+msgid "Journal"
+msgstr "Journal"
+
+msgid "ISSN"
+msgstr "ISSN"
+
+msgid "Areas"
+msgstr "Areas"
+
+msgid "Evaluation history"
+msgstr "Evaluation history"
+
+msgid "Qualis {estrato} ({periodo}), {titulo}"
+msgstr "Qualis {estrato} ({periodo}), {titulo}"
+
+msgid "Failed to read the database."
+msgstr "Failed to read the database."
+
+msgid "No valid ISSN found in the clipboard."
+msgstr "No valid ISSN found in the clipboard."
+
+msgid "ISSN {issn} not found in the Qualis database."
+msgstr "ISSN {issn} not found in the Qualis database."
+

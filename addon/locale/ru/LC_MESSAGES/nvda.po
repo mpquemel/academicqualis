@@ -1,0 +1,80 @@
+# Academic Qualis Capes add-on for NVDA
+msgid ""
+msgstr ""
+"Project-Id-Version: academicqualis 1.0.0\n"
+"Report-Msgid-Bugs-To: mpquemel@gmail.com\n"
+"POT-Creation-Date: 2026-12-23 00:00+0000\n"
+"PO-Revision-Date: 2026-12-23 00:00+0000\n"
+"Last-Translator: Melhym Quemel <mpquemel@gmail.com>\n"
+"Language: ru\n"
+"Language-Team: ru <ru@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.17.0\n"
+
+#: globalPlugins/academicqualis/__init__.py:53
+#: globalPlugins/academicqualis/__init__.py:56
+#: globalPlugins/academicqualis/__init__.py:58
+#: globalPlugins/academicqualis/__init__.py:72
+#: globalPlugins/academicqualis/__init__.py:74
+#: globalPlugins/academicqualis/__init__.py:78
+msgid "Not informed"
+msgstr "Не указано"
+
+#: globalPlugins/academicqualis/__init__.py:63
+msgid "Qualis Capes history"
+msgstr "История Qualis Capes"
+
+#: globalPlugins/academicqualis/__init__.py:28
+msgid "Checks the Qualis CAPES stratum of the ISSN in the clipboard"
+msgstr "Проверяет категорию Qualis CAPES для ISSN в буфере обмена"
+
+#: globalPlugins/academicqualis/__init__.py:29
+msgid "Academic Qualis"
+msgstr "Academic Qualis"
+
+#: globalPlugins/academicqualis/__init__.py:38
+msgid "Clipboard empty or invalid format."
+msgstr "Буфер обмена пуст или имеет недопустимый формат."
+
+#: globalPlugins/academicqualis/__init__.py:82
+msgid "Qualis Capes historical report"
+msgstr "Исторический отчёт Qualis Capes"
+
+#: globalPlugins/academicqualis/__init__.py:83
+msgid "Journal"
+msgstr "Журнал"
+
+#: globalPlugins/academicqualis/__init__.py:84
+msgid "ISSN"
+msgstr "ISSN"
+
+#: globalPlugins/academicqualis/__init__.py:85
+msgid "Areas"
+msgstr "Области"
+
+#: globalPlugins/academicqualis/__init__.py:86
+msgid "Evaluation history"
+msgstr "История оценок"
+
+#: globalPlugins/academicqualis/__init__.py:57
+#, python-brace-format
+msgid "Qualis {estrato} ({periodo}), {titulo}"
+msgstr "Qualis {estrato} ({periodo}), {titulo}"
+
+#: globalPlugins/academicqualis/db_manager.py:39
+msgid "Failed to read the database."
+msgstr "Не удалось прочитать базу данных."
+
+#: globalPlugins/academicqualis/service.py:48
+msgid "No valid ISSN found in the clipboard."
+msgstr "В буфере обмена не найден допустимый ISSN."
+
+#: globalPlugins/academicqualis/service.py:55
+#, python-brace-format
+msgid "ISSN {issn} not found in the Qualis database."
+msgstr "ISSN {issn} не найден в базе данных Qualis."
+
